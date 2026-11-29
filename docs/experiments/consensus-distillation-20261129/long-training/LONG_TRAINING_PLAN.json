@@ -1,5 +1,5 @@
 {
-  "status": "user_paused_for_shutdown",
+  "status": "user_resumed_native_checkpoint3",
   "full_val_run": "pair_full20",
   "initialization": "Same original task-trained OneRef checkpoint for both arms; continued training, not pretrained-from-scratch reproduction",
   "arms": [
@@ -26,7 +26,7 @@
   "estimate_pair_hours": "1.5-2.5, revise from measured epoch times",
   "test_policy": "testA/B not used for repeated tuning",
   "script": "train_long_consensus.py",
-  "queue": "run_long21.sh",
+  "queue": "resume_long21.sh",
   "queue_status": "long21.status",
   "precision": "BF16train,FP32loss_and_eval",
   "freeze_head_lr": 3e-05,
@@ -42,7 +42,7 @@
   "stage": "freeze",
   "candidate_status": "not_started",
   "resume_epoch_next": 4,
-  "queue_stopped": true,
+  "queue_stopped": false,
   "resume_archive": "oss://datasets/experiments/layerwise_20261127/long21_pause_records.tar.gz",
   "compact_checkpoint": "Unchanged core tensors omitted relative to SHA-verified original baseline; exact tensor reconstruction verified before upload; optimizer/RNG/history retained"
 }
