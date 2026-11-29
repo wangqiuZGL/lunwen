@@ -1,0 +1,21 @@
+{
+  "arm": "anchored_quality",
+  "seed": 42,
+  "train": 4096,
+  "val": 2048,
+  "batch": 16,
+  "freeze_epochs": 10,
+  "finetune_epochs": 20,
+  "freeze_head_lr": 3e-05,
+  "finetune_head_lr": 1e-05,
+  "finetune_encoder_lr": 3e-06,
+  "scheduler": "Stage-wise cosine to0.1initial LR",
+  "weight_decay": 0.0001,
+  "kd_weight": 2.0,
+  "initialization": "Same task-trained original checkpoint; continued training, not official pretrained-from-scratch reproduction",
+  "transforms": "Deterministic384original-view resize and pad, matched to teacher; no random crop/flip/translation",
+  "precision": "BF16 autocast train, FP32 losses/evaluation; no FP16 GradScaler",
+  "selection": "Report final30epoch and development-best separately; no test selection. Resume only at completed epoch boundary, restore optimizer and RNG.",
+  "smoke": false,
+  "teacher_accepted": 1248
+}

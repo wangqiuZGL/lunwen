@@ -1,0 +1,544 @@
+{
+  "status": "completed",
+  "protocol": {
+    "arm": "native",
+    "seed": 42,
+    "train": 4096,
+    "val": 2048,
+    "batch": 16,
+    "freeze_epochs": 10,
+    "finetune_epochs": 20,
+    "freeze_head_lr": 3e-05,
+    "finetune_head_lr": 1e-05,
+    "finetune_encoder_lr": 3e-06,
+    "scheduler": "Stage-wise cosine to0.1initial LR",
+    "weight_decay": 0.0001,
+    "kd_weight": 2.0,
+    "initialization": "Same task-trained original checkpoint; continued training, not official pretrained-from-scratch reproduction",
+    "transforms": "Deterministic384original-view resize and pad, matched to teacher; no random crop/flip/translation",
+    "precision": "BF16 autocast train, FP32 losses/evaluation; no FP16 GradScaler",
+    "selection": "Report final30epoch and development-best separately; no test selection. Resume only at completed epoch boundary, restore optimizer and RNG.",
+    "smoke": false,
+    "teacher_accepted": 1248
+  },
+  "baseline": {
+    "acc50": 77.587890625,
+    "acc75": 59.86328125,
+    "miou": 66.75336456298828
+  },
+  "completed_epochs": 30,
+  "history": [
+    {
+      "epoch": 1,
+      "stage": "freeze",
+      "train": {
+        "native": 2.58270148281008,
+        "kd": 0.12241254927357659,
+        "loss": 2.58270148281008
+      },
+      "val": {
+        "acc50": 77.5390625,
+        "acc75": 58.10546875,
+        "miou": 66.28014373779297
+      },
+      "train_seconds": 42.32294282899238,
+      "epoch_seconds": 70.59614476701245,
+      "peak_memory_mb": 1899.9716796875
+    },
+    {
+      "epoch": 2,
+      "stage": "freeze",
+      "train": {
+        "native": 2.565143307670951,
+        "kd": 0.12999104004120454,
+        "loss": 2.565143307670951
+      },
+      "val": {
+        "acc50": 77.734375,
+        "acc75": 56.494140625,
+        "miou": 65.98701477050781
+      },
+      "train_seconds": 41.955006557982415,
+      "epoch_seconds": 70.29645396093838,
+      "peak_memory_mb": 1899.9248046875
+    },
+    {
+      "epoch": 3,
+      "stage": "freeze",
+      "train": {
+        "native": 2.5592565494589508,
+        "kd": 0.13880998009699397,
+        "loss": 2.5592565494589508
+      },
+      "val": {
+        "acc50": 77.734375,
+        "acc75": 57.51953125,
+        "miou": 66.25112915039062
+      },
+      "train_seconds": 42.13216966111213,
+      "epoch_seconds": 70.4225299700629,
+      "peak_memory_mb": 1899.9248046875
+    },
+    {
+      "epoch": 4,
+      "stage": "freeze",
+      "train": {
+        "native": 2.5531720970757306,
+        "kd": 0.1393086698371917,
+        "loss": 2.5531720970757306
+      },
+      "val": {
+        "acc50": 77.9296875,
+        "acc75": 58.251953125,
+        "miou": 66.16554260253906
+      },
+      "train_seconds": 41.031183967832476,
+      "epoch_seconds": 68.41277091996744,
+      "peak_memory_mb": 1900.5263671875
+    },
+    {
+      "epoch": 5,
+      "stage": "freeze",
+      "train": {
+        "native": 2.547961238771677,
+        "kd": 0.13919563608942553,
+        "loss": 2.547961238771677
+      },
+      "val": {
+        "acc50": 77.685546875,
+        "acc75": 58.447265625,
+        "miou": 66.3712158203125
+      },
+      "train_seconds": 41.73992979503237,
+      "epoch_seconds": 69.3109573260881,
+      "peak_memory_mb": 1900.5263671875
+    },
+    {
+      "epoch": 6,
+      "stage": "freeze",
+      "train": {
+        "native": 2.544034800026566,
+        "kd": 0.1397476713755168,
+        "loss": 2.544034800026566
+      },
+      "val": {
+        "acc50": 77.734375,
+        "acc75": 58.251953125,
+        "miou": 66.49798583984375
+      },
+      "train_seconds": 41.64320979407057,
+      "epoch_seconds": 69.20430699503049,
+      "peak_memory_mb": 1900.5263671875
+    },
+    {
+      "epoch": 7,
+      "stage": "freeze",
+      "train": {
+        "native": 2.5400916188955307,
+        "kd": 0.13762218022020534,
+        "loss": 2.5400916188955307
+      },
+      "val": {
+        "acc50": 77.783203125,
+        "acc75": 58.59375,
+        "miou": 66.55304718017578
+      },
+      "train_seconds": 41.55451674386859,
+      "epoch_seconds": 69.26343436585739,
+      "peak_memory_mb": 1900.5263671875
+    },
+    {
+      "epoch": 8,
+      "stage": "freeze",
+      "train": {
+        "native": 2.537257538177073,
+        "kd": 0.13734048488549888,
+        "loss": 2.537257538177073
+      },
+      "val": {
+        "acc50": 77.880859375,
+        "acc75": 58.642578125,
+        "miou": 66.58712005615234
+      },
+      "train_seconds": 41.57604885613546,
+      "epoch_seconds": 69.15442361799069,
+      "peak_memory_mb": 1900.5263671875
+    },
+    {
+      "epoch": 9,
+      "stage": "freeze",
+      "train": {
+        "native": 2.5351801803335547,
+        "kd": 0.13593985908664763,
+        "loss": 2.5351801803335547
+      },
+      "val": {
+        "acc50": 77.880859375,
+        "acc75": 58.88671875,
+        "miou": 66.56407165527344
+      },
+      "train_seconds": 41.87059095897712,
+      "epoch_seconds": 69.41215959889814,
+      "peak_memory_mb": 1900.5263671875
+    },
+    {
+      "epoch": 10,
+      "stage": "freeze",
+      "train": {
+        "native": 2.533870756160468,
+        "kd": 0.13527113135205582,
+        "loss": 2.533870756160468
+      },
+      "val": {
+        "acc50": 77.9296875,
+        "acc75": 59.130859375,
+        "miou": 66.6211929321289
+      },
+      "train_seconds": 41.63923469395377,
+      "epoch_seconds": 69.22894293977879,
+      "peak_memory_mb": 1900.5263671875
+    },
+    {
+      "epoch": 11,
+      "stage": "finetune",
+      "train": {
+        "native": 2.589103366713971,
+        "kd": 0.2975511777913198,
+        "loss": 2.589103366713971
+      },
+      "val": {
+        "acc50": 77.1484375,
+        "acc75": 58.59375,
+        "miou": 66.38896179199219
+      },
+      "train_seconds": 101.96217068214901,
+      "epoch_seconds": 129.6672128480859,
+      "peak_memory_mb": 15028.130859375
+    },
+    {
+      "epoch": 12,
+      "stage": "finetune",
+      "train": {
+        "native": 2.4380592382512987,
+        "kd": 0.33727833052398637,
+        "loss": 2.4380592382512987
+      },
+      "val": {
+        "acc50": 77.5390625,
+        "acc75": 59.912109375,
+        "miou": 66.92520904541016
+      },
+      "train_seconds": 101.77155490685254,
+      "epoch_seconds": 129.4289954798296,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 13,
+      "stage": "finetune",
+      "train": {
+        "native": 2.329945328645408,
+        "kd": 0.3848137325840071,
+        "loss": 2.329945328645408
+      },
+      "val": {
+        "acc50": 77.783203125,
+        "acc75": 60.693359375,
+        "miou": 67.1120376586914
+      },
+      "train_seconds": 102.06219890899956,
+      "epoch_seconds": 129.8371013449505,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 14,
+      "stage": "finetune",
+      "train": {
+        "native": 2.254281112458557,
+        "kd": 0.41489300300600007,
+        "loss": 2.254281112458557
+      },
+      "val": {
+        "acc50": 77.685546875,
+        "acc75": 60.7421875,
+        "miou": 66.98966217041016
+      },
+      "train_seconds": 102.01844310900196,
+      "epoch_seconds": 129.758587020915,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 15,
+      "stage": "finetune",
+      "train": {
+        "native": 2.1981231584213674,
+        "kd": 0.44355979695683345,
+        "loss": 2.1981231584213674
+      },
+      "val": {
+        "acc50": 77.783203125,
+        "acc75": 60.693359375,
+        "miou": 67.04486846923828
+      },
+      "train_seconds": 102.19578036502935,
+      "epoch_seconds": 130.0457878280431,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 16,
+      "stage": "finetune",
+      "train": {
+        "native": 2.150951176416129,
+        "kd": 0.4694210699526593,
+        "loss": 2.150951176416129
+      },
+      "val": {
+        "acc50": 78.3203125,
+        "acc75": 62.109375,
+        "miou": 67.55357360839844
+      },
+      "train_seconds": 102.09738608007319,
+      "epoch_seconds": 129.76396739599295,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 17,
+      "stage": "finetune",
+      "train": {
+        "native": 2.106362474616617,
+        "kd": 0.48127150628715754,
+        "loss": 2.106362474616617
+      },
+      "val": {
+        "acc50": 78.173828125,
+        "acc75": 62.158203125,
+        "miou": 67.69490814208984
+      },
+      "train_seconds": 102.11544087994844,
+      "epoch_seconds": 129.9059594590217,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 18,
+      "stage": "finetune",
+      "train": {
+        "native": 2.068294181022793,
+        "kd": 0.4910235313582234,
+        "loss": 2.068294181022793
+      },
+      "val": {
+        "acc50": 77.734375,
+        "acc75": 62.060546875,
+        "miou": 67.41061401367188
+      },
+      "train_seconds": 101.75692114420235,
+      "epoch_seconds": 129.39925234019756,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 19,
+      "stage": "finetune",
+      "train": {
+        "native": 2.044049730990082,
+        "kd": 0.4957787288585678,
+        "loss": 2.044049730990082
+      },
+      "val": {
+        "acc50": 77.978515625,
+        "acc75": 62.3046875,
+        "miou": 67.64384460449219
+      },
+      "train_seconds": 102.01544732879847,
+      "epoch_seconds": 129.67316405498423,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 20,
+      "stage": "finetune",
+      "train": {
+        "native": 2.014867963735014,
+        "kd": 0.5083083989447914,
+        "loss": 2.014867963735014
+      },
+      "val": {
+        "acc50": 77.978515625,
+        "acc75": 62.5,
+        "miou": 67.79753875732422
+      },
+      "train_seconds": 101.92556288093328,
+      "epoch_seconds": 129.67129228496924,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 21,
+      "stage": "finetune",
+      "train": {
+        "native": 2.0036380225792527,
+        "kd": 0.5139344031922519,
+        "loss": 2.0036380225792527
+      },
+      "val": {
+        "acc50": 77.880859375,
+        "acc75": 62.3046875,
+        "miou": 67.67709350585938
+      },
+      "train_seconds": 101.77882908796892,
+      "epoch_seconds": 129.41213887394406,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 22,
+      "stage": "finetune",
+      "train": {
+        "native": 2.001235299743712,
+        "kd": 0.5164956513326615,
+        "loss": 2.001235299743712
+      },
+      "val": {
+        "acc50": 77.978515625,
+        "acc75": 62.890625,
+        "miou": 67.93939208984375
+      },
+      "train_seconds": 101.74164819996804,
+      "epoch_seconds": 129.50091560184956,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 23,
+      "stage": "finetune",
+      "train": {
+        "native": 1.9700362524017692,
+        "kd": 0.5220477398252115,
+        "loss": 1.9700362524017692
+      },
+      "val": {
+        "acc50": 78.173828125,
+        "acc75": 62.744140625,
+        "miou": 67.78410339355469
+      },
+      "train_seconds": 102.06042396300472,
+      "epoch_seconds": 129.64934753114358,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 24,
+      "stage": "finetune",
+      "train": {
+        "native": 1.9579098522663116,
+        "kd": 0.5235486124875024,
+        "loss": 1.9579098522663116
+      },
+      "val": {
+        "acc50": 78.3203125,
+        "acc75": 62.98828125,
+        "miou": 68.08419799804688
+      },
+      "train_seconds": 101.7093741199933,
+      "epoch_seconds": 129.54359645512886,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 25,
+      "stage": "finetune",
+      "train": {
+        "native": 1.9539657635614276,
+        "kd": 0.5205509973457083,
+        "loss": 1.9539657635614276
+      },
+      "val": {
+        "acc50": 77.9296875,
+        "acc75": 62.79296875,
+        "miou": 67.87010192871094
+      },
+      "train_seconds": 102.04800252709538,
+      "epoch_seconds": 129.79245132301003,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 26,
+      "stage": "finetune",
+      "train": {
+        "native": 1.9417670578695834,
+        "kd": 0.5289970127050765,
+        "loss": 1.9417670578695834
+      },
+      "val": {
+        "acc50": 77.9296875,
+        "acc75": 62.79296875,
+        "miou": 67.89881896972656
+      },
+      "train_seconds": 101.89740263810381,
+      "epoch_seconds": 129.59459134493954,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 27,
+      "stage": "finetune",
+      "train": {
+        "native": 1.9400526438839734,
+        "kd": 0.5255339742288925,
+        "loss": 1.9400526438839734
+      },
+      "val": {
+        "acc50": 78.02734375,
+        "acc75": 63.134765625,
+        "miou": 67.95972442626953
+      },
+      "train_seconds": 101.85470987483859,
+      "epoch_seconds": 129.41173753794283,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 28,
+      "stage": "finetune",
+      "train": {
+        "native": 1.932366894558072,
+        "kd": 0.5280198439140804,
+        "loss": 1.932366894558072
+      },
+      "val": {
+        "acc50": 78.271484375,
+        "acc75": 62.890625,
+        "miou": 67.99331665039062
+      },
+      "train_seconds": 102.13275791401975,
+      "epoch_seconds": 129.82262954907492,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 29,
+      "stage": "finetune",
+      "train": {
+        "native": 1.9340184051543474,
+        "kd": 0.5323069480364211,
+        "loss": 1.9340184051543474
+      },
+      "val": {
+        "acc50": 78.076171875,
+        "acc75": 63.232421875,
+        "miou": 67.942138671875
+      },
+      "train_seconds": 101.7025831299834,
+      "epoch_seconds": 129.3759768458549,
+      "peak_memory_mb": 15024.185546875
+    },
+    {
+      "epoch": 30,
+      "stage": "finetune",
+      "train": {
+        "native": 1.9244098216295242,
+        "kd": 0.53212357085431,
+        "loss": 1.9244098216295242
+      },
+      "val": {
+        "acc50": 78.22265625,
+        "acc75": 63.28125,
+        "miou": 67.93119812011719
+      },
+      "train_seconds": 102.22163306898437,
+      "epoch_seconds": 129.93043762398884,
+      "peak_memory_mb": 15024.185546875
+    }
+  ],
+  "best_development_acc50": 78.3203125,
+  "seconds": 3193.4835104220547
+}
