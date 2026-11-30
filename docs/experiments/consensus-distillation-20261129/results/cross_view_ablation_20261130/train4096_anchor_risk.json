@@ -1,0 +1,10 @@
+{
+  "samples": 4096,
+  "accepted": 1248,
+  "fallback": 2848,
+  "fallback_wrong50": 983,
+  "accepted_below75": 278,
+  "accepted_above75": 970,
+  "sha256": "f29da67679aa528eb2c4c175055a5182d2505fe9aba40a75222e513a2d56bc4a",
+  "scope": "Actual4096 training cache; risk counts, not causal diagnosis"
+}
