@@ -255,6 +255,8 @@ deterministic_prediction_and_metric_verification: passed
 
 最终测试预测SHA256：
 
+后续开发分析（2026-11-30）：新增[CPU单证据消融](CROSS_VIEW_ABLATION_20261130.md)发现，在统一不做有效图像裁剪的完整val比较中，双图与原图单证据的Acc50/Acc75逐样本对错相同，mIoU差的图像簇区间跨0。既有冻结部署规则测试收益不受此事实推翻，但不能声称双图验证比原图单证据必要或更优；新消融未读测试集。
+
 ```text
 final_testA14/predictions.pt 867e7dc39533f1793aa7bfbf74beb9d4310008fcdddf8b0e32ec590383926621
 final_testB14/predictions.pt b4926b4b9f6f020afea444df05abff002e618b3a0abf6fc97798926f4064cda9

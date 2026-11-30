@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-30",
-  "activity": "Documentation consolidation only; no GPU operation",
+  "activity": "CPU full-val cache ablation complete; no GPU/server operation",
   "inference": {
     "status": "fixed_checkpoint_full_val_and_test_gain_verified",
     "source": "INFERENCE_SUMMARY.json"
@@ -95,5 +95,17 @@
     ]
   },
   "next_action": "Evaluate existing final30epoch weights on fullval before allocating more training",
-  "goal_achieved": false
+  "goal_achieved": false,
+  "cross_view_ablation": {
+    "source": "CROSS_VIEW_ABLATION_20261130.md",
+    "samples": 10758,
+    "status": "dual_evidence_necessity_not_supported_over_original_map",
+    "threshold": 0.02,
+    "both_vs_original_map_acc50_pp": 0.0,
+    "both_vs_original_map_acc75_pp": 0.0,
+    "both_vs_original_map_miou_pp": 0.0019341791048645973,
+    "test_read": false,
+    "new_training": false,
+    "next_gpu_task": "Evaluate existing long-training checkpoints on complete val; do not start new full training"
+  }
 }

@@ -1,0 +1,528 @@
+{
+  "samples": 10758,
+  "threshold": 0.02,
+  "iou_cache_max_errors": {
+    "original": 0.0,
+    "flip": 0.0,
+    "mean": 0.0,
+    "consensus_mean": 0.0,
+    "valid_projection": 0.0,
+    "consensus_projection": 0.0,
+    "verified_0.0": 0.0,
+    "verified_consensus_0.0": 0.0,
+    "verified_0.02": 0.0,
+    "verified_consensus_0.02": 0.0,
+    "verified_0.05": 0.0,
+    "verified_consensus_0.05": 0.0
+  },
+  "provenance": {
+    "predictions.pt": "ab694c185a58f9a03af371168e6efd8df84d47d2c0645b3018ac9e7e9b30cf27",
+    "manifest.json": "04cfcf1a76ad0636add55b442b04c60e7a7238789517daa47772dbeff47913a8",
+    "results.json": "32fb60566bf5997a0c5929ab7e59127f0141e3583765e5ca8a0281a66b2305ce"
+  },
+  "matched_unprojected": {
+    "original": {
+      "acc50": 75.27421569824219,
+      "acc75": 56.62762451171875,
+      "box_miou": 64.96394348144531,
+      "corrected": 0,
+      "regressed": 0
+    },
+    "flip": {
+      "acc50": 74.24242401123047,
+      "acc75": 56.06060791015625,
+      "box_miou": 64.14209747314453,
+      "corrected": 499,
+      "regressed": 610
+    },
+    "mean": {
+      "acc50": 72.34616088867188,
+      "acc75": 55.01952362060547,
+      "box_miou": 63.60404586791992,
+      "corrected": 153,
+      "regressed": 468
+    },
+    "agreement_only": {
+      "acc50": 75.46941375732422,
+      "acc75": 57.296897888183594,
+      "box_miou": 65.3055419921875,
+      "corrected": 77,
+      "regressed": 56
+    },
+    "original_map": {
+      "acc50": 75.74828338623047,
+      "acc75": 57.454917907714844,
+      "box_miou": 65.44363403320312,
+      "corrected": 120,
+      "regressed": 69
+    },
+    "flipped_map": {
+      "acc50": 75.00464630126953,
+      "acc75": 56.952964782714844,
+      "box_miou": 64.74077606201172,
+      "corrected": 434,
+      "regressed": 463
+    },
+    "both_maps": {
+      "acc50": 75.74828338623047,
+      "acc75": 57.454917907714844,
+      "box_miou": 65.44556427001953,
+      "corrected": 120,
+      "regressed": 69
+    }
+  },
+  "deployed_projected": {
+    "original_clipped": {
+      "acc50": 75.35787200927734,
+      "acc75": 56.9157829284668,
+      "box_miou": 65.10139465332031,
+      "corrected": 9,
+      "regressed": 0
+    },
+    "agreement_clipped": {
+      "acc50": 75.54377746582031,
+      "acc75": 57.57575607299805,
+      "box_miou": 65.42794799804688,
+      "corrected": 80,
+      "regressed": 51
+    },
+    "deployed_both_clipped": {
+      "acc50": 75.82264709472656,
+      "acc75": 57.73377990722656,
+      "box_miou": 65.56880187988281,
+      "corrected": 123,
+      "regressed": 64
+    }
+  },
+  "pairwise_image_bootstrap": {
+    "both_vs_agreement": {
+      "acc50": {
+        "delta_pp": 0.27886223793029785,
+        "ci95_pp": [
+          0.13202067798030945,
+          0.4291044776119403
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": 0.158021941781044,
+        "ci95_pp": [
+          0.06446785274773086,
+          0.25561283377557087
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.14003026485443115,
+        "ci95_pp": [
+          0.06671851952653637,
+          0.21869313969224854
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "both_vs_original_map": {
+      "acc50": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.0019341791048645973,
+        "ci95_pp": [
+          -0.0018938590670237356,
+          0.007091679359814783
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "both_vs_flipped_map": {
+      "acc50": {
+        "delta_pp": 0.7436326146125793,
+        "ci95_pp": [
+          0.20019471905006614,
+          1.3171469279496189
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": 0.501952052116394,
+        "ci95_pp": [
+          0.1093281445717688,
+          0.9183009384154767
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.7047874927520752,
+        "ci95_pp": [
+          0.3069240167348341,
+          1.1115343107541436
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "clipping_only": {
+      "acc50": {
+        "delta_pp": 0.08365867286920547,
+        "ci95_pp": [
+          0.02793803346544564,
+          0.14878912621351137
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.1374509036540985,
+        "ci95_pp": [
+          0.11790791418685403,
+          0.1594001192138877
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "verification_beyond_agreement_and_clipping": {
+      "acc50": {
+        "delta_pp": 0.27886223793029785,
+        "ci95_pp": [
+          0.13202067798030945,
+          0.4291044776119403
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.14085926115512848,
+        "ci95_pp": [
+          0.06737449391670444,
+          0.21964344005712555
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    }
+  },
+  "conflict_decisions": {
+    "original_map": {
+      "conflict_switches": 125,
+      "corrected": 43,
+      "regressed": 13,
+      "missed_correctable": 335,
+      "switched_both_wrong": 68,
+      "switched_both_correct": 1
+    },
+    "flipped_map": {
+      "conflict_switches": 1194,
+      "corrected": 357,
+      "regressed": 407,
+      "missed_correctable": 21,
+      "switched_both_wrong": 420,
+      "switched_both_correct": 10
+    },
+    "both_maps": {
+      "conflict_switches": 121,
+      "corrected": 43,
+      "regressed": 13,
+      "missed_correctable": 335,
+      "switched_both_wrong": 65,
+      "switched_both_correct": 0
+    }
+  },
+  "subgroups": {
+    "all": {
+      "samples": 10758,
+      "metrics": {
+        "original": {
+          "acc50": 75.27421569824219,
+          "acc75": 56.62762451171875,
+          "box_miou": 64.96394348144531,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "flip": {
+          "acc50": 74.24242401123047,
+          "acc75": 56.06060791015625,
+          "box_miou": 64.14209747314453,
+          "corrected": 499,
+          "regressed": 610
+        },
+        "mean": {
+          "acc50": 72.34616088867188,
+          "acc75": 55.01952362060547,
+          "box_miou": 63.60404586791992,
+          "corrected": 153,
+          "regressed": 468
+        },
+        "agreement_only": {
+          "acc50": 75.46941375732422,
+          "acc75": 57.296897888183594,
+          "box_miou": 65.3055419921875,
+          "corrected": 77,
+          "regressed": 56
+        },
+        "original_map": {
+          "acc50": 75.74828338623047,
+          "acc75": 57.454917907714844,
+          "box_miou": 65.44363403320312,
+          "corrected": 120,
+          "regressed": 69
+        },
+        "flipped_map": {
+          "acc50": 75.00464630126953,
+          "acc75": 56.952964782714844,
+          "box_miou": 64.74077606201172,
+          "corrected": 434,
+          "regressed": 463
+        },
+        "both_maps": {
+          "acc50": 75.74828338623047,
+          "acc75": 57.454917907714844,
+          "box_miou": 65.44556427001953,
+          "corrected": 120,
+          "regressed": 69
+        }
+      }
+    },
+    "agreement": {
+      "samples": 9187,
+      "metrics": {
+        "original": {
+          "acc50": 81.36497497558594,
+          "acc75": 62.53401565551758,
+          "box_miou": 69.67572784423828,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "flip": {
+          "acc50": 81.11461639404297,
+          "acc75": 62.57755661010742,
+          "box_miou": 69.59686279296875,
+          "corrected": 121,
+          "regressed": 144
+        },
+        "mean": {
+          "acc50": 81.59355163574219,
+          "acc75": 63.31773376464844,
+          "box_miou": 70.07573699951172,
+          "corrected": 77,
+          "regressed": 56
+        },
+        "agreement_only": {
+          "acc50": 81.59355163574219,
+          "acc75": 63.31773376464844,
+          "box_miou": 70.07573699951172,
+          "corrected": 77,
+          "regressed": 56
+        },
+        "original_map": {
+          "acc50": 81.59355163574219,
+          "acc75": 63.31773376464844,
+          "box_miou": 70.07573699951172,
+          "corrected": 77,
+          "regressed": 56
+        },
+        "flipped_map": {
+          "acc50": 81.59355163574219,
+          "acc75": 63.31773376464844,
+          "box_miou": 70.07573699951172,
+          "corrected": 77,
+          "regressed": 56
+        },
+        "both_maps": {
+          "acc50": 81.59355163574219,
+          "acc75": 63.31773376464844,
+          "box_miou": 70.07573699951172,
+          "corrected": 77,
+          "regressed": 56
+        }
+      }
+    },
+    "conflict": {
+      "samples": 1359,
+      "metrics": {
+        "original": {
+          "acc50": 35.32008743286133,
+          "acc75": 19.1317138671875,
+          "box_miou": 34.19165802001953,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "flip": {
+          "acc50": 28.844738006591797,
+          "acc75": 14.348785400390625,
+          "box_miou": 28.21900177001953,
+          "corrected": 378,
+          "regressed": 466
+        },
+        "mean": {
+          "acc50": 10.596026420593262,
+          "acc75": 1.1037527322769165,
+          "box_miou": 20.722339630126953,
+          "corrected": 76,
+          "regressed": 412
+        },
+        "agreement_only": {
+          "acc50": 35.32008743286133,
+          "acc75": 19.1317138671875,
+          "box_miou": 34.19165802001953,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "original_map": {
+          "acc50": 37.52759552001953,
+          "acc75": 20.382633209228516,
+          "box_miou": 35.28483963012695,
+          "corrected": 43,
+          "regressed": 13
+        },
+        "flipped_map": {
+          "acc50": 31.640911102294922,
+          "acc75": 16.40912437438965,
+          "box_miou": 29.72097396850586,
+          "corrected": 357,
+          "regressed": 407
+        },
+        "both_maps": {
+          "acc50": 37.52759552001953,
+          "acc75": 20.382633209228516,
+          "box_miou": 35.30015182495117,
+          "corrected": 43,
+          "regressed": 13
+        }
+      }
+    },
+    "direction_skipped": {
+      "samples": 212,
+      "metrics": {
+        "original": {
+          "acc50": 67.45282745361328,
+          "acc75": 41.03773498535156,
+          "box_miou": 58.04117202758789,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "flip": {
+          "acc50": 67.45282745361328,
+          "acc75": 41.03773498535156,
+          "box_miou": 58.04117202758789,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "mean": {
+          "acc50": 67.45282745361328,
+          "acc75": 41.03773498535156,
+          "box_miou": 58.04117202758789,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "agreement_only": {
+          "acc50": 67.45282745361328,
+          "acc75": 41.03773498535156,
+          "box_miou": 58.04117202758789,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "original_map": {
+          "acc50": 67.45282745361328,
+          "acc75": 41.03773498535156,
+          "box_miou": 58.04117202758789,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "flipped_map": {
+          "acc50": 67.45282745361328,
+          "acc75": 41.03773498535156,
+          "box_miou": 58.04117202758789,
+          "corrected": 0,
+          "regressed": 0
+        },
+        "both_maps": {
+          "acc50": 67.45282745361328,
+          "acc75": 41.03773498535156,
+          "box_miou": 58.04117202758789,
+          "corrected": 0,
+          "regressed": 0
+        }
+      }
+    }
+  },
+  "original_map_switches_rejected_by_both": [
+    {
+      "source_index": 4117,
+      "image": "COCO_train2014_000000184835.jpg",
+      "phrase": "guy in brown caot",
+      "original_iou": 0.15776856243610382,
+      "flip_iou": 0.0,
+      "advantage": [
+        0.12723678350448608,
+        0.01653873920440674
+      ],
+      "outcome": "threshold_unchanged"
+    },
+    {
+      "source_index": 6973,
+      "image": "COCO_train2014_000000310518.jpg",
+      "phrase": "doh you had it here yellow fanta bottle",
+      "original_iou": 0.11427060514688492,
+      "flip_iou": 0.10855285823345184,
+      "advantage": [
+        0.2872680425643921,
+        -0.03821177780628204
+      ],
+      "outcome": "threshold_unchanged"
+    },
+    {
+      "source_index": 8702,
+      "image": "COCO_train2014_000000128974.jpg",
+      "phrase": "man on motorcycle where the corner of the building would be pointing",
+      "original_iou": 0.6103209257125854,
+      "flip_iou": 0.7142245173454285,
+      "advantage": [
+        0.09233212471008301,
+        -0.054322853684425354
+      ],
+      "outcome": "threshold_unchanged"
+    },
+    {
+      "source_index": 8949,
+      "image": "COCO_train2014_000000550911.jpg",
+      "phrase": "person in blue",
+      "original_iou": 0.14849627017974854,
+      "flip_iou": 0.0,
+      "advantage": [
+        0.026537001132965088,
+        0.01589334011077881
+      ],
+      "outcome": "threshold_unchanged"
+    }
+  ],
+  "limitations": [
+    "Repeatedly explored official val: descriptive, not independent confirmation.",
+    "Fixed checkpoint only; no training-seed uncertainty.",
+    "New single-map ablations omit image-content projection in EVERY compared arm; cached deployed projection shown separately.",
+    "Threshold .02 unchanged; no threshold search and no test reads.",
+    "GT only evaluates outcomes; never changes selection.",
+    "Box IoU outcome is not an instance-identity annotation."
+  ]
+}
