@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-30",
-  "activity": "CPU full-val cache ablation complete; no GPU/server operation",
+  "activity": "CPU error stratification and full-val evaluation code ready; GPU integration not executed",
   "inference": {
     "status": "fixed_checkpoint_full_val_and_test_gain_verified",
     "source": "INFERENCE_SUMMARY.json"
@@ -107,5 +107,24 @@
     "test_read": false,
     "new_training": false,
     "next_gpu_task": "Evaluate existing long-training checkpoints on complete val; do not start new full training"
+  },
+  "gpu_validation_preparation": {
+    "source": "GPU_VALIDATION_READY_20261130.md",
+    "entrypoint": "oneref-ptp/scripts/consensus_research/evaluate_long_full_val.py",
+    "cpu_rule_parity_cases": 64,
+    "cpu_rule_parity_max_error": 0.0,
+    "gpu_executed": false,
+    "server_connected": false,
+    "checkpoints": [
+      "original",
+      "long_native21_seed42/final_model.pt",
+      "long_anchored_quality21_seed42/final_model.pt"
+    ],
+    "split": "full_val_10758",
+    "estimated_gpu_minutes": [
+      15,
+      30
+    ],
+    "estimate_excludes": "OSS transfer and environment restoration"
   }
 }

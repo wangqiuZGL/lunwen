@@ -1,0 +1,135 @@
+{
+  "scope": "Post-hoc development val strata and train calibration diagnostic; no causal attribution",
+  "strata": {
+    "words_le3": {
+      "samples": 6105,
+      "original_acc50": 81.49058532714844,
+      "deployed_acc50": 81.88370513916016,
+      "corrected50": 50,
+      "regressed50": 26,
+      "corrected75": 145,
+      "regressed75": 82,
+      "box_miou_delta_pp": 0.5968727469444275
+    },
+    "words_4to8": {
+      "samples": 4316,
+      "original_acc50": 68.0722885131836,
+      "deployed_acc50": 68.67469787597656,
+      "corrected50": 61,
+      "regressed50": 35,
+      "corrected75": 133,
+      "regressed75": 89,
+      "box_miou_delta_pp": 0.5796729326248169
+    },
+    "words_gt8": {
+      "samples": 337,
+      "original_acc50": 54.896141052246094,
+      "deployed_acc50": 57.566768646240234,
+      "corrected50": 12,
+      "regressed50": 3,
+      "corrected75": 15,
+      "regressed75": 3,
+      "box_miou_delta_pp": 1.0721073150634766
+    },
+    "padded_area_lt_01": {
+      "samples": 4792,
+      "original_acc50": 67.77963256835938,
+      "deployed_acc50": 68.59349060058594,
+      "corrected50": 70,
+      "regressed50": 31,
+      "corrected75": 153,
+      "regressed75": 96,
+      "box_miou_delta_pp": 0.757290244102478
+    },
+    "padded_area_ge_01": {
+      "samples": 5966,
+      "original_acc50": 81.29399871826172,
+      "deployed_acc50": 81.62923431396484,
+      "corrected50": 53,
+      "regressed50": 33,
+      "corrected75": 140,
+      "regressed75": 78,
+      "box_miou_delta_pp": 0.48242419958114624
+    },
+    "initial_iou_lt_01": {
+      "samples": 1451,
+      "original_acc50": 0.0,
+      "deployed_acc50": 0.8959338068962097,
+      "corrected50": 13,
+      "regressed50": 0,
+      "corrected75": 7,
+      "regressed75": 0,
+      "box_miou_delta_pp": 0.7808201313018799
+    },
+    "initial_iou_01_to_05": {
+      "samples": 1209,
+      "original_acc50": 0.0,
+      "deployed_acc50": 9.098428726196289,
+      "corrected50": 110,
+      "regressed50": 0,
+      "corrected75": 15,
+      "regressed75": 0,
+      "box_miou_delta_pp": 1.5082871913909912
+    },
+    "initial_iou_05_to_075": {
+      "samples": 2006,
+      "original_acc50": 100.0,
+      "deployed_acc50": 97.05882263183594,
+      "corrected50": 0,
+      "regressed50": 59,
+      "corrected75": 271,
+      "regressed75": 0,
+      "box_miou_delta_pp": 0.9958645105361938
+    },
+    "initial_iou_ge_075": {
+      "samples": 6092,
+      "original_acc50": 100.0,
+      "deployed_acc50": 99.91792297363281,
+      "corrected50": 0,
+      "regressed50": 5,
+      "corrected75": 0,
+      "regressed75": 174,
+      "box_miou_delta_pp": 0.2549053728580475
+    }
+  },
+  "stage_transitions": {
+    "clipping": {
+      "corrected50": 9,
+      "regressed50": 0,
+      "delta_acc50_pp": 0.08365867286920547
+    },
+    "consensus_after_clipping": {
+      "corrected50": 74,
+      "regressed50": 54,
+      "delta_acc50_pp": 0.18590815365314484
+    },
+    "verification_after_consensus": {
+      "corrected50": 43,
+      "regressed50": 13,
+      "delta_acc50_pp": 0.27886223793029785
+    }
+  },
+  "conflict_correctable": 378,
+  "opportunity_evidence_patterns": {
+    "both": 43,
+    "original_only": 0,
+    "flip_only": 314,
+    "neither": 21
+  },
+  "calibration_anchor_risk": {
+    "samples": 512,
+    "accepted": 146,
+    "fallback_anchor": 366,
+    "fallback_original_wrong50": 120,
+    "accepted_teacher_below75": 34,
+    "accepted_teacher_above75": 112,
+    "scope": "Replay of the existing gate on official-train calibration512, NOT the actual training4096 teacher cache"
+  },
+  "limitations": [
+    "Padded box area is not object area relative to original unpadded image.",
+    "Phrase word count does not certify syntactic complexity.",
+    "Low IoU does not certify wrong instance identity.",
+    "Calibration512 is not training4096; do not extrapolate its counts.",
+    "Fallback-to-wrong-box count is a potential loss conflict, not proof of the cause of training regression."
+  ]
+}
