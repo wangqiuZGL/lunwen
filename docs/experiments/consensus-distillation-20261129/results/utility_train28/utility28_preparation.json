@@ -1,0 +1,12 @@
+{
+  "unseen_images": 10075,
+  "excluded_old_images": 3399,
+  "excluded_recent_images": 3518,
+  "groups": {
+    "train": 5037,
+    "calibration": 3023,
+    "diagnostic": 2015
+  },
+  "expression_selection": "One random expression per image, fixed seed, no GT/outcome filtering",
+  "checkpoint_sha256": "69ef2da38b4ad7f5ad7957aa6e80bf2188deb34efafe4f8382549c3a39e43fbe"
+}

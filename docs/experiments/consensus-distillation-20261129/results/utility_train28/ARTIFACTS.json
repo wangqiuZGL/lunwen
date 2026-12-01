@@ -1,0 +1,10 @@
+{
+  "predictions.pt": {
+    "sha256": "0bfdf3c0d48cbc90bf94b89f954bd19c680678ae48732d9c591bd5e2b8eea046",
+    "bytes": 2878154
+  },
+  "manifest.json": {
+    "sha256": "4b4b2f0e3b773451275bb6e36e2de28cb649ebd1d39a8ca7070b8389fe504012",
+    "bytes": 1225644
+  }
+}

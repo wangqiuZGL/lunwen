@@ -1,0 +1,176 @@
+{
+  "results": {
+    "ridge": {
+      "samples": 10758,
+      "switches": 83,
+      "acc50": 77.06822967529297,
+      "acc75": 60.48522186279297,
+      "box_miou": 67.01301574707031,
+      "delta_acc50_pp": 0.26027143001556396,
+      "corrected": 38,
+      "regressed": 10,
+      "acc50_bootstrap": {
+        "delta_pp": 0.26027143001556396,
+        "ci95_pp": [
+          0.13025648901034165,
+          0.39410402450480914
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75_bootstrap": {
+        "delta_pp": 0.158021941781044,
+        "ci95_pp": [
+          0.06538389688025406,
+          0.24548804091448284
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "miou_bootstrap": {
+        "delta_pp": 0.16889925301074982,
+        "ci95_pp": [
+          0.06951008958547672,
+          0.2693234865406669
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "unary_logistic_42": {
+      "samples": 10758,
+      "switches": 53,
+      "acc50": 76.9473876953125,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.93509674072266,
+      "delta_acc50_pp": 0.13943111896514893,
+      "corrected": 25,
+      "regressed": 10
+    },
+    "unary_logistic_43": {
+      "samples": 10758,
+      "switches": 53,
+      "acc50": 76.9473876953125,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.93509674072266,
+      "delta_acc50_pp": 0.13943111896514893,
+      "corrected": 25,
+      "regressed": 10
+    },
+    "unary_logistic_44": {
+      "samples": 10758,
+      "switches": 53,
+      "acc50": 76.9473876953125,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.93509674072266,
+      "delta_acc50_pp": 0.13943111896514893,
+      "corrected": 25,
+      "regressed": 10
+    },
+    "three_class_42": {
+      "samples": 10758,
+      "switches": 47,
+      "acc50": 76.91950225830078,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.92808532714844,
+      "delta_acc50_pp": 0.1115448996424675,
+      "corrected": 22,
+      "regressed": 10
+    },
+    "three_class_43": {
+      "samples": 10758,
+      "switches": 47,
+      "acc50": 76.91950225830078,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.92808532714844,
+      "delta_acc50_pp": 0.1115448996424675,
+      "corrected": 22,
+      "regressed": 10
+    },
+    "three_class_44": {
+      "samples": 10758,
+      "switches": 47,
+      "acc50": 76.91950225830078,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.92808532714844,
+      "delta_acc50_pp": 0.1115448996424675,
+      "corrected": 22,
+      "regressed": 10
+    },
+    "unary_logistic_ensemble": {
+      "samples": 10758,
+      "switches": 53,
+      "acc50": 76.9473876953125,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.93509674072266,
+      "delta_acc50_pp": 0.13943111896514893,
+      "corrected": 25,
+      "regressed": 10,
+      "acc50_bootstrap": {
+        "delta_pp": 0.13943111896514893,
+        "ci95_pp": [
+          0.027833768168753836,
+          0.25764125097083673
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75_bootstrap": {
+        "delta_pp": 0.10224948823451996,
+        "ci95_pp": [
+          0.027461025472185367,
+          0.18184465309644
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "miou_bootstrap": {
+        "delta_pp": 0.09098934382200241,
+        "ci95_pp": [
+          0.009836066367014012,
+          0.17870350307290706
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "three_class_ensemble": {
+      "samples": 10758,
+      "switches": 47,
+      "acc50": 76.91950225830078,
+      "acc75": 60.429447174072266,
+      "box_miou": 66.92808532714844,
+      "delta_acc50_pp": 0.1115448996424675,
+      "corrected": 22,
+      "regressed": 10,
+      "acc50_bootstrap": {
+        "delta_pp": 0.1115448996424675,
+        "ci95_pp": [
+          0.009235166684878749,
+          0.21907308731706795
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75_bootstrap": {
+        "delta_pp": 0.10224948823451996,
+        "ci95_pp": [
+          0.018782693690676675,
+          0.17894732644415903
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "miou_bootstrap": {
+        "delta_pp": 0.08398096263408661,
+        "ci95_pp": [
+          0.003990483938907657,
+          0.165888437754712
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    }
+  },
+  "scope": "Repeatedly explored complete development val; frozen policies from new train/calibration only, no test reads"
+}

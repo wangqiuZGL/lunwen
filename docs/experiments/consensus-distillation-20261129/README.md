@@ -1,5 +1,7 @@
 # OneRef 推理改进与蒸馏实验交接
 
+**utility28/29已完成：** [新图像独立划分与风险校准结果](proposal28/utility29/REPORT.md)。GPU采集、OSS备份和本地CPU拟合均完成；新协议ridge完整开发val77.0682（相对固定规则+0.2603pp），三分类未优于简单对照，尚无独立创新证据。没有本任务GPU作业在运行，服务器可关。
+
 **最新（proposal28）：** patch_aligned26已结束，coverage开发均值仅+0.2197pp未过门槛；GPU作业已停止并备份。随后CPU切换效用对照在完整开发val将strong native+旧规则76.8080提高至77.2913（+0.4834pp），创新性未确认，评审只建议开始新图像候选采集，不建议大训练。见[完整方案与证据边界](proposal28/FINAL_PROPOSAL.md)。下方启动快照均为历史。
 
 **最新研究与运行任务：** [教师无关的patch监督对齐](TEACHER_FREE_RESEARCH_20261201.md)。质量门控框蒸馏六次训练未过门槛，已停止；真实管道测量后，新的native/center/coverage三组双seed短训已实际启动，尚无效果结论。当前GPU任务是patch_aligned26，不是quality_routed23。

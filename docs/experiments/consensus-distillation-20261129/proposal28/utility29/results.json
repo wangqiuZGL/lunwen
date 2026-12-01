@@ -1,0 +1,120 @@
+{
+  "status": "completed",
+  "counts": {
+    "train": {
+      "images": 5037,
+      "conflicts": 465,
+      "rescue": 129,
+      "harm": 204
+    },
+    "calibration": {
+      "images": 3023,
+      "conflicts": 279,
+      "rescue": 88,
+      "harm": 108
+    },
+    "diagnostic": {
+      "images": 2015,
+      "conflicts": 199,
+      "rescue": 60,
+      "harm": 82
+    }
+  },
+  "diagnostic": {
+    "ridge": {
+      "samples": 2015,
+      "switches": 20,
+      "acc50": 77.66749572753906,
+      "acc75": 61.93548583984375,
+      "box_miou": 67.60810089111328,
+      "delta_acc50_pp": 0.297766774892807,
+      "corrected": 11,
+      "regressed": 5
+    },
+    "unary_logistic_42": {
+      "samples": 2015,
+      "switches": 15,
+      "acc50": 77.61786651611328,
+      "acc75": 61.88585662841797,
+      "box_miou": 67.60552215576172,
+      "delta_acc50_pp": 0.24813894927501678,
+      "corrected": 9,
+      "regressed": 4
+    },
+    "unary_logistic_43": {
+      "samples": 2015,
+      "switches": 15,
+      "acc50": 77.61786651611328,
+      "acc75": 61.88585662841797,
+      "box_miou": 67.60552215576172,
+      "delta_acc50_pp": 0.24813894927501678,
+      "corrected": 9,
+      "regressed": 4
+    },
+    "unary_logistic_44": {
+      "samples": 2015,
+      "switches": 15,
+      "acc50": 77.61786651611328,
+      "acc75": 61.88585662841797,
+      "box_miou": 67.60552215576172,
+      "delta_acc50_pp": 0.24813894927501678,
+      "corrected": 9,
+      "regressed": 4
+    },
+    "unary_logistic_ensemble": {
+      "samples": 2015,
+      "switches": 15,
+      "acc50": 77.61786651611328,
+      "acc75": 61.88585662841797,
+      "box_miou": 67.60552215576172,
+      "delta_acc50_pp": 0.24813894927501678,
+      "corrected": 9,
+      "regressed": 4
+    },
+    "three_class_42": {
+      "samples": 2015,
+      "switches": 10,
+      "acc50": 77.46898651123047,
+      "acc75": 61.73697280883789,
+      "box_miou": 67.50274658203125,
+      "delta_acc50_pp": 0.09925558418035507,
+      "corrected": 6,
+      "regressed": 4
+    },
+    "three_class_43": {
+      "samples": 2015,
+      "switches": 10,
+      "acc50": 77.46898651123047,
+      "acc75": 61.73697280883789,
+      "box_miou": 67.50274658203125,
+      "delta_acc50_pp": 0.09925558418035507,
+      "corrected": 6,
+      "regressed": 4
+    },
+    "three_class_44": {
+      "samples": 2015,
+      "switches": 10,
+      "acc50": 77.46898651123047,
+      "acc75": 61.73697280883789,
+      "box_miou": 67.50274658203125,
+      "delta_acc50_pp": 0.09925558418035507,
+      "corrected": 6,
+      "regressed": 4
+    },
+    "three_class_ensemble": {
+      "samples": 2015,
+      "switches": 10,
+      "acc50": 77.46898651123047,
+      "acc75": 61.73697280883789,
+      "box_miou": 67.50274658203125,
+      "delta_acc50_pp": 0.09925558418035507,
+      "corrected": 6,
+      "regressed": 4
+    }
+  },
+  "linear_unary_equivalence_verified": true,
+  "regularization": "Fixed per-coefficient L2=10/n_fit for logistic heads, lambda10 ridge; differing likelihood losses",
+  "diagnostic_event_count_sufficient": false,
+  "risk_event": "switch & B_wrong | A_correct & fixed_rule_unresolved",
+  "scope": "Official-train image-disjoint diagnostic; conditional CP bounds assume independent eligible calibration images and exchangeability; not an unconditional test guarantee"
+}

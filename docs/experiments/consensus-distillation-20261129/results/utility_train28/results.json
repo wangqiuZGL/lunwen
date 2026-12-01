@@ -1,0 +1,123 @@
+{
+  "status": "completed",
+  "protocol": {
+    "split": "official_train_utility_collection",
+    "full": false,
+    "confirmation": false,
+    "samples": 10075,
+    "verify": true,
+    "rules": [
+      "original",
+      "flip",
+      "mean",
+      "consensus_mean",
+      "valid_projection",
+      "consensus_projection"
+    ],
+    "consensus_iou": 0.5,
+    "direction_policy": "No change on expressions containing left/right/compass-direction/clock tokens; all methods fall back to original",
+    "scope": "Fixed inference rules with extra forward cost; no novelty claim; validation reused, final test only after config freeze",
+    "verification_margins": [
+      0.0,
+      0.02,
+      0.05
+    ],
+    "frozen_primary": "verified_consensus_0.02",
+    "selection": "Candidate collection only; no model fitting or threshold selection; frozen native epoch30"
+  },
+  "skipped": 210,
+  "accepted": 8917,
+  "extra": {
+    "verified_0.0_accepts": 2174,
+    "verified_0.02_accepts": 1710,
+    "verified_0.05_accepts": 1339,
+    "score_rule": "Area-normalized mean native patch cosine inside candidate, using only valid-image patch centers; candidate comparison within each of two aligned maps; both must prefer flipped candidate."
+  },
+  "results": {
+    "original": {
+      "acc50": 77.30024719238281,
+      "acc75": 60.66501235961914,
+      "miou": 67.38487243652344,
+      "corrected": 0,
+      "regressed": 0
+    },
+    "flip": {
+      "acc50": 75.94044494628906,
+      "acc75": 59.94044494628906,
+      "miou": 66.30032348632812,
+      "corrected": 433,
+      "regressed": 570
+    },
+    "mean": {
+      "acc50": 74.31266021728516,
+      "acc75": 58.80893325805664,
+      "miou": 66.03977966308594,
+      "corrected": 130,
+      "regressed": 431
+    },
+    "consensus_mean": {
+      "acc50": 77.54838562011719,
+      "acc75": 61.50868606567383,
+      "miou": 67.80657958984375,
+      "corrected": 69,
+      "regressed": 44
+    },
+    "valid_projection": {
+      "acc50": 77.33002471923828,
+      "acc75": 60.823822021484375,
+      "miou": 67.47798156738281,
+      "corrected": 3,
+      "regressed": 0
+    },
+    "consensus_projection": {
+      "acc50": 77.57816314697266,
+      "acc75": 61.647640228271484,
+      "miou": 67.87966918945312,
+      "corrected": 72,
+      "regressed": 44
+    },
+    "verified_0.0": {
+      "acc50": 77.84615325927734,
+      "acc75": 61.29032516479492,
+      "miou": 67.65129089355469,
+      "corrected": 89,
+      "regressed": 34
+    },
+    "verified_consensus_0.0": {
+      "acc50": 77.91563415527344,
+      "acc75": 61.846153259277344,
+      "miou": 68.02175903320312,
+      "corrected": 112,
+      "regressed": 50
+    },
+    "verified_0.02": {
+      "acc50": 77.79652404785156,
+      "acc75": 61.32010269165039,
+      "miou": 67.67379760742188,
+      "corrected": 80,
+      "regressed": 30
+    },
+    "verified_consensus_0.02": {
+      "acc50": 77.91563415527344,
+      "acc75": 61.846153259277344,
+      "miou": 68.0346450805664,
+      "corrected": 111,
+      "regressed": 49
+    },
+    "verified_0.05": {
+      "acc50": 77.74689483642578,
+      "acc75": 61.23076629638672,
+      "miou": 67.65076446533203,
+      "corrected": 70,
+      "regressed": 25
+    },
+    "verified_consensus_0.05": {
+      "acc50": 77.88585662841797,
+      "acc75": 61.82630157470703,
+      "miou": 68.01748657226562,
+      "corrected": 108,
+      "regressed": 49
+    }
+  },
+  "seconds": 271.0493883639574
+}
