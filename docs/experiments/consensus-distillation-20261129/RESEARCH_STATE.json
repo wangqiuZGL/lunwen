@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-01",
-  "activity": "Full-val CPU analysis complete; replacement KD ablation code CPU-checked, GPU not launched",
+  "activity": "Teacher-free patch-target alignment GPU probe launched after actual label geometry audit",
   "inference": {
     "status": "fixed_checkpoint_full_val_and_test_gain_verified",
     "source": "INFERENCE_SUMMARY.json"
@@ -137,21 +137,29 @@
     "split": "development_full_val_10758"
   },
   "next_experiment": {
-    "entrypoint": "train_quality_routed_ablation.py",
+    "entrypoint": "train_patch_aligned.py",
     "arms": [
       "native",
-      "accepted_only",
-      "strict_quality"
+      "center",
+      "coverage"
     ],
     "seeds": [
       42,
       43
     ],
     "steps": 1024,
-    "status": "code_and_cpu_loss_checks_passed_gpu_not_run",
-    "estimated_gpu_minutes": [
-      45,
-      60
-    ]
+    "status": "training",
+    "output": "patch_aligned26",
+    "source": "TEACHER_FREE_RESEARCH_20261201.md",
+    "gpu_training_executed": true,
+    "last_observed": "native42 step64, GPU86%, 4829MiB",
+    "claim": "No new grounding gain verified yet"
+  },
+  "quality_routed23": {
+    "status": "completed_backed_up_no_candidate_qualified",
+    "native_mean_acc50": 77.4169921875,
+    "accepted_only_mean_acc50": 77.5390625,
+    "strict_quality_mean_acc50": 77.4658203125,
+    "scope": "dev2048 two seeds; no full validation"
   }
 }

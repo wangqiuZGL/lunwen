@@ -1,0 +1,135 @@
+{
+  "status": "completed",
+  "baseline": {
+    "acc50": 76.5625,
+    "acc75": 54.6875,
+    "miou": 63.74666213989258
+  },
+  "protocol": {
+    "seeds": [
+      42
+    ],
+    "arms": [
+      "native",
+      "center",
+      "coverage"
+    ],
+    "steps": 2,
+    "batch": 16,
+    "encoder_lr": 3e-06,
+    "head_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "train": 4096,
+    "val": 128,
+    "precision": "fp32",
+    "training_mode": "last2",
+    "intervention": "Replace mask targets only; native GT regression and focal20/dice2 fixed; center vs exact cell coverage; no teacher boxes",
+    "selection": "Fixed final update, no validation-based early stopping",
+    "scope": "Encoder blocks10/11 plus grounding heads;4096official-train;2048development val; single-forward student; no test access or novelty claim"
+  },
+  "results": {
+    "native_42": {
+      "final": {
+        "acc50": 76.5625,
+        "acc75": 53.90625,
+        "miou": 63.636566162109375
+      },
+      "corrected": 0,
+      "regressed": 0,
+      "gradient_conflict_first_batch": null,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.5033209323883057,
+          "box": 0.5322468280792236,
+          "aux": 1.971074104309082,
+          "kd": 0.0,
+          "grad_norm": 6.367985248565674,
+          "seconds": 0.6905994340777397
+        },
+        {
+          "step": 2,
+          "loss": 2.3585565090179443,
+          "box": 0.5016796588897705,
+          "aux": 1.8568768501281738,
+          "kd": 0.0,
+          "grad_norm": 5.439807415008545,
+          "seconds": 0.9639402106404305
+        }
+      ],
+      "steps": 2,
+      "seconds": 3.1316045373678207,
+      "trainable_parameters": 31339780,
+      "peak_memory_mb": 3667.6728515625
+    },
+    "center_42": {
+      "final": {
+        "acc50": 76.5625,
+        "acc75": 53.90625,
+        "miou": 63.6378059387207
+      },
+      "corrected": 0,
+      "regressed": 0,
+      "gradient_conflict_first_batch": null,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.590512990951538,
+          "box": 0.5322468280792236,
+          "aux": 2.0582661628723145,
+          "kd": 0.0,
+          "grad_norm": 6.4415459632873535,
+          "seconds": 0.56679617613554
+        },
+        {
+          "step": 2,
+          "loss": 2.405059337615967,
+          "box": 0.5017106533050537,
+          "aux": 1.903348684310913,
+          "kd": 0.0,
+          "grad_norm": 5.435202121734619,
+          "seconds": 0.842438779771328
+        }
+      ],
+      "steps": 2,
+      "seconds": 3.0103959292173386,
+      "trainable_parameters": 31339780,
+      "peak_memory_mb": 3669.9228515625
+    },
+    "coverage_42": {
+      "final": {
+        "acc50": 76.5625,
+        "acc75": 53.90625,
+        "miou": 63.638282775878906
+      },
+      "corrected": 0,
+      "regressed": 0,
+      "gradient_conflict_first_batch": null,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 2.5925142765045166,
+          "box": 0.5322468280792236,
+          "aux": 2.060267448425293,
+          "kd": 0.0,
+          "grad_norm": 6.44855260848999,
+          "seconds": 0.5939243957400322
+        },
+        {
+          "step": 2,
+          "loss": 2.416865825653076,
+          "box": 0.5017088055610657,
+          "aux": 1.9151570796966553,
+          "kd": 0.0,
+          "grad_norm": 5.430270195007324,
+          "seconds": 0.8697271049022675
+        }
+      ],
+      "steps": 2,
+      "seconds": 3.0172337144613266,
+      "trainable_parameters": 31339780,
+      "peak_memory_mb": 3667.9541015625
+    }
+  },
+  "seconds": 20.466923907399178
+}

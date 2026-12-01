@@ -1,0 +1,8 @@
+{
+  "samples": 4096,
+  "unique_images": 3518,
+  "geometrically_separated_negative_coverage": 547,
+  "coverage_pct": 13.3544921875,
+  "directed_pairs": 616,
+  "limitations": "No semantic exclusivity/category certification; diagnostic only"
+}

@@ -1,0 +1,32 @@
+{
+  "accepted_only": {
+    "deltas_vs_native": [
+      {
+        "acc50": 0.09765625,
+        "acc75": 1.123046875,
+        "miou": 0.06273651123046875
+      },
+      {
+        "acc50": 0.146484375,
+        "acc75": 1.46484375,
+        "miou": 0.038238525390625
+      }
+    ],
+    "qualifies_for_full_val": false
+  },
+  "strict_quality": {
+    "deltas_vs_native": [
+      {
+        "acc50": 0.0,
+        "acc75": 1.26953125,
+        "miou": 0.0678253173828125
+      },
+      {
+        "acc50": 0.09765625,
+        "acc75": 0.78125,
+        "miou": 0.0043182373046875
+      }
+    ],
+    "qualifies_for_full_val": false
+  }
+}

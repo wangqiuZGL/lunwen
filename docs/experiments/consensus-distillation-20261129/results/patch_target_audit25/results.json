@@ -1,0 +1,17 @@
+{
+  "samples": 512,
+  "gt_replay_exact": true,
+  "mask_is_instance_segmentation": false,
+  "native_vs_center_disagreement_pct": 2.833726644515991,
+  "samples_native_vs_center_differ": 471,
+  "native_centroid_mean_bias_pixels": [
+    7.517552375793457,
+    7.837715148925781
+  ],
+  "native_centroid_mae_pixels": 7.677828788757324,
+  "center_centroid_mae_pixels": 2.4872913360595703,
+  "fractional_centroid_mae_pixels": 0.10120278596878052,
+  "native_area_mae": 0.008535819128155708,
+  "fractional_area_max_error": 2.980232238769531e-07,
+  "scope": "Training512 geometric label alignment only; not measured grounding improvement or causal failure diagnosis"
+}

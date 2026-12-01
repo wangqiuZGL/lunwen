@@ -1,5 +1,7 @@
 # OneRef 推理改进与蒸馏实验交接
 
+**最新研究与运行任务：** [教师无关的patch监督对齐](TEACHER_FREE_RESEARCH_20261201.md)。质量门控框蒸馏六次训练未过门槛，已停止；真实管道测量后，新的native/center/coverage三组双seed短训已实际启动，尚无效果结论。当前GPU任务是patch_aligned26，不是quality_routed23。
+
 **2026-12-01最新决策：** [完整val结果与替代训练计划](DECISION_AND_PLAN_20261201.md)。完整val已完成：native76.0829、旧anchor75.8691；native加冻结双视图规则76.8080。停止原样锚定蒸馏长训，新的质量门控消融仅完成代码与CPU检查，尚未GPU训练。下方旧“完整val待做/运行中”等为历史。
 
 ## 当前结论入口（2026-11-30）
