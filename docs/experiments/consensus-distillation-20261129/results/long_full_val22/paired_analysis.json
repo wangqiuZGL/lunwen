@@ -1,0 +1,171 @@
+{
+  "comparisons": {
+    "anchor_vs_native": {
+      "candidate": "long_anchored_quality21_seed42/original",
+      "baseline": "long_native21_seed42/original",
+      "corrected": 348,
+      "regressed": 371,
+      "acc50": {
+        "delta_pp": -0.21379438042640686,
+        "ci95_pp": [
+          -0.7342665381518553,
+          0.3289358196499624
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": -2.3052611351013184,
+        "ci95_pp": [
+          -2.9950331355053312,
+          -1.5977497021185671
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": -0.48215603828430176,
+        "ci95_pp": [
+          -0.7747462687046961,
+          -0.179406051365889
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "native_frozen_rule_vs_native": {
+      "candidate": "long_native21_seed42/both_maps_clipped",
+      "baseline": "long_native21_seed42/original",
+      "corrected": 119,
+      "regressed": 41,
+      "acc50": {
+        "delta_pp": 0.7250418663024902,
+        "ci95_pp": [
+          0.461302380596217,
+          1.000687521644649
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": 0.6413831114768982,
+        "ci95_pp": [
+          0.21404310584622582,
+          1.0760970720811969
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.5911877751350403,
+        "ci95_pp": [
+          0.47706879661655693,
+          0.7062996642195285
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "native_rule_vs_consensus": {
+      "candidate": "long_native21_seed42/both_maps_clipped",
+      "baseline": "long_native21_seed42/consensus_clipped",
+      "corrected": 39,
+      "regressed": 9,
+      "acc50": {
+        "delta_pp": 0.27886223793029785,
+        "ci95_pp": [
+          0.14792489556989002,
+          0.41486125195906703
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": 0.14872653782367706,
+        "ci95_pp": [
+          0.04642924308221013,
+          0.25435770522599394
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.1309857964515686,
+        "ci95_pp": [
+          0.05550183419183571,
+          0.20846576290370764
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "native_single_vs_dual": {
+      "candidate": "long_native21_seed42/original_map_clipped",
+      "baseline": "long_native21_seed42/both_maps_clipped",
+      "corrected": 1,
+      "regressed": 0,
+      "acc50": {
+        "delta_pp": 0.009295408613979816,
+        "ci95_pp": [
+          0.0,
+          0.0281933693083469
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 0.0013182208640500903,
+        "ci95_pp": [
+          0.0,
+          0.0037728337493301775
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "native_rule_vs_old_rule": {
+      "candidate": "long_native21_seed42/both_maps_clipped",
+      "baseline": "original/both_maps_clipped",
+      "corrected": 480,
+      "regressed": 374,
+      "acc50": {
+        "delta_pp": 0.9853132963180542,
+        "ci95_pp": [
+          0.3692063451176665,
+          1.5830330890897992
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75": {
+        "delta_pp": 2.593418836593628,
+        "ci95_pp": [
+          1.8928819817923106,
+          3.3043545219068537
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou": {
+        "delta_pp": 1.2753043174743652,
+        "ci95_pp": [
+          0.907037858140769,
+          1.6286086036750937
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    }
+  },
+  "samples": 10758,
+  "scope": "Previously explored complete val; fixed final epoch30, seed42 only; no test reads, novelty or cross-seed claims"
+}

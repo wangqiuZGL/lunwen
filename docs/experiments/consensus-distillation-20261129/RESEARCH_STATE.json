@@ -1,12 +1,12 @@
 {
-  "updated": "2026-11-30",
-  "activity": "CPU error stratification and full-val evaluation code ready; GPU integration not executed",
+  "updated": "2026-12-01",
+  "activity": "Full-val CPU analysis complete; replacement KD ablation code CPU-checked, GPU not launched",
   "inference": {
     "status": "fixed_checkpoint_full_val_and_test_gain_verified",
     "source": "INFERENCE_SUMMARY.json"
   },
   "student": {
-    "status": "long_seed42_development_signal_with_metric_tradeoff",
+    "status": "old_anchored_distillation_not_supported_on_complete_val",
     "long": {
       "native": {
         "final": {
@@ -126,5 +126,32 @@
       30
     ],
     "estimate_excludes": "OSS transfer and environment restoration"
+  },
+  "full_val22": {
+    "status": "completed_downloaded",
+    "native_acc50": 76.08291625976562,
+    "anchor_acc50": 75.8691177368164,
+    "native_frozen_rule_acc50": 76.8079605102539,
+    "source": "DECISION_AND_PLAN_20261201.md",
+    "seed": 42,
+    "split": "development_full_val_10758"
+  },
+  "next_experiment": {
+    "entrypoint": "train_quality_routed_ablation.py",
+    "arms": [
+      "native",
+      "accepted_only",
+      "strict_quality"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "steps": 1024,
+    "status": "code_and_cpu_loss_checks_passed_gpu_not_run",
+    "estimated_gpu_minutes": [
+      45,
+      60
+    ]
   }
 }

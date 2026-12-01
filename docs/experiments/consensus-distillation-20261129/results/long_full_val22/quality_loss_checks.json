@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "actual_train_samples": 4096,
+  "checks": {
+    "native": {
+      "finite_gradients": true,
+      "teacher_gt_detached": true,
+      "routed_samples": 0
+    },
+    "anchored_quality": {
+      "finite_gradients": true,
+      "teacher_gt_detached": true,
+      "routed_samples": 1248
+    },
+    "accepted_only": {
+      "finite_gradients": true,
+      "teacher_gt_detached": true,
+      "routed_samples": 1248
+    },
+    "strict_quality": {
+      "finite_gradients": true,
+      "teacher_gt_detached": true,
+      "routed_samples": 970
+    }
+  },
+  "empty_gate_safe": true,
+  "gpu_training_executed": false
+}

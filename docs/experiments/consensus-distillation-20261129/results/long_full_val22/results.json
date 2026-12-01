@@ -1,0 +1,288 @@
+{
+  "status": "completed",
+  "protocol": {
+    "root": "/hy-tmp/layerwise-20261127",
+    "output": "long_full_val22",
+    "split": "val",
+    "expected_samples": 10758,
+    "checkpoints": [
+      "original",
+      "long_native21_seed42",
+      "long_anchored_quality21_seed42"
+    ],
+    "required_files": [
+      "code/eval.py",
+      "code/utils/rec_refinement.py",
+      "probe_config.json",
+      "baseline_model_only.pth",
+      "images.zip",
+      "verify_full13/manifest.json",
+      "verify_full13/predictions.pt",
+      "confirm05/manifest.json",
+      "long_native21_seed42/final_model.pt",
+      "long_native21_seed42/protocol.json",
+      "long_anchored_quality21_seed42/final_model.pt",
+      "long_anchored_quality21_seed42/protocol.json"
+    ],
+    "checkpoint_selection": "Fixed final epoch30 only, no best checkpoint",
+    "forwards_per_model_per_sample": 2,
+    "precision": "FP32, no autocast",
+    "threshold": 0.02,
+    "agreement_iou": 0.5,
+    "scope": "Development val; no test reads, training, or threshold selection",
+    "training_protocols": {
+      "long_native21_seed42": {
+        "arm": "native",
+        "seed": 42,
+        "train": 4096,
+        "val": 2048,
+        "batch": 16,
+        "freeze_epochs": 10,
+        "finetune_epochs": 20,
+        "freeze_head_lr": 3e-05,
+        "finetune_head_lr": 1e-05,
+        "finetune_encoder_lr": 3e-06,
+        "scheduler": "Stage-wise cosine to0.1initial LR",
+        "weight_decay": 0.0001,
+        "kd_weight": 2.0,
+        "initialization": "Same task-trained original checkpoint; continued training, not official pretrained-from-scratch reproduction",
+        "transforms": "Deterministic384original-view resize and pad, matched to teacher; no random crop/flip/translation",
+        "precision": "BF16 autocast train, FP32 losses/evaluation; no FP16 GradScaler",
+        "selection": "Report final30epoch and development-best separately; no test selection. Resume only at completed epoch boundary, restore optimizer and RNG.",
+        "smoke": false,
+        "teacher_accepted": 1248
+      },
+      "long_anchored_quality21_seed42": {
+        "arm": "anchored_quality",
+        "seed": 42,
+        "train": 4096,
+        "val": 2048,
+        "batch": 16,
+        "freeze_epochs": 10,
+        "finetune_epochs": 20,
+        "freeze_head_lr": 3e-05,
+        "finetune_head_lr": 1e-05,
+        "finetune_encoder_lr": 3e-06,
+        "scheduler": "Stage-wise cosine to0.1initial LR",
+        "weight_decay": 0.0001,
+        "kd_weight": 2.0,
+        "initialization": "Same task-trained original checkpoint; continued training, not official pretrained-from-scratch reproduction",
+        "transforms": "Deterministic384original-view resize and pad, matched to teacher; no random crop/flip/translation",
+        "precision": "BF16 autocast train, FP32 losses/evaluation; no FP16 GradScaler",
+        "selection": "Report final30epoch and development-best separately; no test selection. Resume only at completed epoch boundary, restore optimizer and RNG.",
+        "smoke": false,
+        "teacher_accepted": 1248
+      }
+    }
+  },
+  "results": {
+    "original": {
+      "checkpoint_sha256": "3936d928c0bd747582706abfbe8dea77c4ef9ca09df517f22fa8d4452cccb9e6",
+      "epoch": 0,
+      "replay_max_error": 0.0,
+      "deployment_parity_max_error": 0.0,
+      "metrics": {
+        "original": {
+          "acc50": 75.27421569824219,
+          "acc75": 56.62762451171875,
+          "box_miou": 64.96394348144531
+        },
+        "flip": {
+          "acc50": 74.24242401123047,
+          "acc75": 56.06060791015625,
+          "box_miou": 64.14209747314453
+        },
+        "mean": {
+          "acc50": 72.34616088867188,
+          "acc75": 55.01952362060547,
+          "box_miou": 63.60404586791992
+        },
+        "consensus_mean": {
+          "acc50": 75.46941375732422,
+          "acc75": 57.296897888183594,
+          "box_miou": 65.3055419921875
+        },
+        "original_clipped": {
+          "acc50": 75.35787200927734,
+          "acc75": 56.9157829284668,
+          "box_miou": 65.10139465332031
+        },
+        "consensus_clipped": {
+          "acc50": 75.54377746582031,
+          "acc75": 57.57575607299805,
+          "box_miou": 65.42794799804688
+        },
+        "original_map": {
+          "acc50": 75.74828338623047,
+          "acc75": 57.454917907714844,
+          "box_miou": 65.44363403320312
+        },
+        "original_map_clipped": {
+          "acc50": 75.82264709472656,
+          "acc75": 57.73377990722656,
+          "box_miou": 65.56686401367188
+        },
+        "flipped_map": {
+          "acc50": 75.00464630126953,
+          "acc75": 56.952964782714844,
+          "box_miou": 64.74077606201172
+        },
+        "flipped_map_clipped": {
+          "acc50": 75.08830261230469,
+          "acc75": 57.27830505371094,
+          "box_miou": 64.86366271972656
+        },
+        "both_maps": {
+          "acc50": 75.74828338623047,
+          "acc75": 57.454917907714844,
+          "box_miou": 65.44556427001953
+        },
+        "both_maps_clipped": {
+          "acc50": 75.82264709472656,
+          "acc75": 57.73377990722656,
+          "box_miou": 65.56880187988281
+        }
+      },
+      "seconds": 273.7024417358916
+    },
+    "long_native21_seed42": {
+      "checkpoint_sha256": "69ef2da38b4ad7f5ad7957aa6e80bf2188deb34efafe4f8382549c3a39e43fbe",
+      "epoch": 30,
+      "replay_max_error": 0.0,
+      "deployment_parity_max_error": 0.0,
+      "metrics": {
+        "original": {
+          "acc50": 76.08291625976562,
+          "acc75": 59.685813903808594,
+          "box_miou": 66.25291442871094
+        },
+        "flip": {
+          "acc50": 75.06971740722656,
+          "acc75": 57.808143615722656,
+          "box_miou": 65.20084381103516
+        },
+        "mean": {
+          "acc50": 73.03401947021484,
+          "acc75": 57.38985061645508,
+          "box_miou": 64.76176452636719
+        },
+        "consensus_mean": {
+          "acc50": 76.510498046875,
+          "acc75": 60.03904342651367,
+          "box_miou": 66.64110565185547
+        },
+        "original_clipped": {
+          "acc50": 76.11080169677734,
+          "acc75": 59.89031219482422,
+          "box_miou": 66.3416748046875
+        },
+        "consensus_clipped": {
+          "acc50": 76.52909851074219,
+          "acc75": 60.178470611572266,
+          "box_miou": 66.71311950683594
+        },
+        "original_map": {
+          "acc50": 76.79866027832031,
+          "acc75": 60.187767028808594,
+          "box_miou": 66.77314758300781
+        },
+        "original_map_clipped": {
+          "acc50": 76.81725311279297,
+          "acc75": 60.32719421386719,
+          "box_miou": 66.84542846679688
+        },
+        "flipped_map": {
+          "acc50": 75.99925231933594,
+          "acc75": 59.60215759277344,
+          "box_miou": 66.06263732910156
+        },
+        "flipped_map_clipped": {
+          "acc50": 76.00855255126953,
+          "acc75": 59.73229217529297,
+          "box_miou": 66.1318130493164
+        },
+        "both_maps": {
+          "acc50": 76.78936767578125,
+          "acc75": 60.187767028808594,
+          "box_miou": 66.77182006835938
+        },
+        "both_maps_clipped": {
+          "acc50": 76.8079605102539,
+          "acc75": 60.32719421386719,
+          "box_miou": 66.84410858154297
+        }
+      },
+      "seconds": 275.3709808229469
+    },
+    "long_anchored_quality21_seed42": {
+      "checkpoint_sha256": "f55e48aad9c8bb48e962371a402cc3289b973ff6882d348e5574c084c01f3fcb",
+      "epoch": 30,
+      "replay_max_error": 0.0,
+      "deployment_parity_max_error": 0.0,
+      "metrics": {
+        "original": {
+          "acc50": 75.8691177368164,
+          "acc75": 57.380550384521484,
+          "box_miou": 65.77075958251953
+        },
+        "flip": {
+          "acc50": 74.65142059326172,
+          "acc75": 56.32087707519531,
+          "box_miou": 64.8116226196289
+        },
+        "mean": {
+          "acc50": 72.9131851196289,
+          "acc75": 55.56795120239258,
+          "box_miou": 64.32257843017578
+        },
+        "consensus_mean": {
+          "acc50": 76.15727996826172,
+          "acc75": 57.724483489990234,
+          "box_miou": 66.05990600585938
+        },
+        "original_clipped": {
+          "acc50": 75.91559600830078,
+          "acc75": 57.51998519897461,
+          "box_miou": 65.8580551147461
+        },
+        "consensus_clipped": {
+          "acc50": 76.1944580078125,
+          "acc75": 57.81743621826172,
+          "box_miou": 66.13385009765625
+        },
+        "original_map": {
+          "acc50": 76.60346221923828,
+          "acc75": 57.93827819824219,
+          "box_miou": 66.22653198242188
+        },
+        "original_map_clipped": {
+          "acc50": 76.64064025878906,
+          "acc75": 58.03123092651367,
+          "box_miou": 66.30072784423828
+        },
+        "flipped_map": {
+          "acc50": 75.52519226074219,
+          "acc75": 57.334075927734375,
+          "box_miou": 65.37620544433594
+        },
+        "flipped_map_clipped": {
+          "acc50": 75.58096313476562,
+          "acc75": 57.43632888793945,
+          "box_miou": 65.4522933959961
+        },
+        "both_maps": {
+          "acc50": 76.60346221923828,
+          "acc75": 57.93827819824219,
+          "box_miou": 66.22653198242188
+        },
+        "both_maps_clipped": {
+          "acc50": 76.64064025878906,
+          "acc75": 58.03123092651367,
+          "box_miou": 66.30072784423828
+        }
+      },
+      "seconds": 275.5902859258931
+    }
+  },
+  "seconds": 836.096504591871
+}
