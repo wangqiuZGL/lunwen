@@ -1,0 +1,117 @@
+{
+  "train_fit_conflicts": 357,
+  "train_cal_conflicts": 82,
+  "train_fit_correctable": 89,
+  "train_cal_correctable": 17,
+  "fixed_ridge_lambda": 10,
+  "calibration": [
+    {
+      "threshold": 0.0,
+      "switches": 24,
+      "corrected": 9,
+      "regressed": 3,
+      "net": 6
+    },
+    {
+      "threshold": 0.05,
+      "switches": 16,
+      "corrected": 7,
+      "regressed": 2,
+      "net": 5
+    },
+    {
+      "threshold": 0.1,
+      "switches": 13,
+      "corrected": 6,
+      "regressed": 1,
+      "net": 5
+    },
+    {
+      "threshold": 0.2,
+      "switches": 8,
+      "corrected": 3,
+      "regressed": 1,
+      "net": 2
+    }
+  ],
+  "chosen": {
+    "threshold": 0.0,
+    "switches": 24,
+    "corrected": 9,
+    "regressed": 3,
+    "net": 6
+  },
+  "scope": "Exploratory negative control; no val threshold fitting and no test reads",
+  "complete_development_val": {
+    "original": {
+      "switches": 350,
+      "acc50": 76.46402740478516,
+      "acc75": 58.1613655090332,
+      "box_miou": 65.95907592773438,
+      "corrected": 128,
+      "regressed": 59,
+      "acc50_delta": {
+        "delta_pp": 0.6413831114768982,
+        "ci95_pp": [
+          0.3650207327624722,
+          0.9041475019326226
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75_delta": {
+        "delta_pp": 0.4275887608528137,
+        "ci95_pp": [
+          0.24133682889672622,
+          0.6136669969788141
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou_delta": {
+        "delta_pp": 0.3902730941772461,
+        "ci95_pp": [
+          0.1928868840766934,
+          0.5829313305633559
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "long_native21_seed42": {
+      "switches": 295,
+      "acc50": 77.29131317138672,
+      "acc75": 60.708309173583984,
+      "box_miou": 67.13436126708984,
+      "corrected": 117,
+      "regressed": 65,
+      "acc50_delta": {
+        "delta_pp": 0.48336121439933777,
+        "ci95_pp": [
+          0.2233389168062535,
+          0.7477640259122097
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "acc75_delta": {
+        "delta_pp": 0.381111741065979,
+        "ci95_pp": [
+          0.20047154307822654,
+          0.5624760174711427
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      },
+      "box_miou_delta": {
+        "delta_pp": 0.2902570068836212,
+        "ci95_pp": [
+          0.10110245972677359,
+          0.4771139888329036
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    }
+  }
+}

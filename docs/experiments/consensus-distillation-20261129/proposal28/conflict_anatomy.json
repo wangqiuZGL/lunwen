@@ -1,0 +1,20 @@
+{
+  "original": {
+    "conflicts": 1359,
+    "ambiguous_to_fixed_rule": 1103,
+    "flip_correctable": 378,
+    "accepted_correctable": 43,
+    "flip_would_harm": 466,
+    "ambiguous_base_correct_flip_wrong": 405,
+    "ambiguous_base_wrong_flip_correct": 315
+  },
+  "long_native21_seed42": {
+    "conflicts": 1329,
+    "ambiguous_to_fixed_rule": 1121,
+    "flip_correctable": 388,
+    "accepted_correctable": 39,
+    "flip_would_harm": 500,
+    "ambiguous_base_correct_flip_wrong": 435,
+    "ambiguous_base_wrong_flip_correct": 341
+  }
+}

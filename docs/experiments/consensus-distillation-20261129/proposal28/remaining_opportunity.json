@@ -1,0 +1,5 @@
+{
+  "remaining_correctable_preprojection": 374,
+  "oracle_ceiling_increment_pp": 3.476482629776001,
+  "warning": "Uses cached flipIoU before image-content projection; diagnostic ceiling only, no GT deployment"
+}

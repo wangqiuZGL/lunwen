@@ -1,0 +1,15 @@
+{
+  "phase": "proposal_handoff",
+  "round": 2,
+  "status": "completed",
+  "agent": "/root/refine_proposal28",
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "route": "codex_native_default; helper not located in skills",
+  "classification": "same-family provisional",
+  "gpu_launched": false,
+  "scope": "Proposal refinement only; not innovation validation complete",
+  "last_score": 7.0,
+  "last_verdict": "READY_FOR_DIAGNOSTIC_DATA_COLLECTION",
+  "innovation_confirmed": false
+}
