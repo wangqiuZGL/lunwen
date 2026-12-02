@@ -1,0 +1,47 @@
+{
+  "scope": "Descriptive GT-based candidate oracle only. Not inference accuracy or a novelty/effect claim.",
+  "old_scale256": {
+    "backbone": "original checkpoint, NOT continued native21",
+    "samples": 256,
+    "original_correct": 194,
+    "three_scale_oracle_correct": 205,
+    "additional_recoverable": 11,
+    "scale352_only_rescues": 2,
+    "scale320_only_rescues": 4,
+    "both_scaled_rescue": 5
+  },
+  "native21_fullval_two_candidate": {
+    "samples": 10758,
+    "neither_candidate_correct": 2070,
+    "two_candidate_oracle_correct": 8688,
+    "with_fixed_rule_fused_candidate_missing": 2068,
+    "best_iou_bins": [
+      {
+        "lower": 0,
+        "upper_exclusive": 0.1,
+        "count": 1041
+      },
+      {
+        "lower": 0.1,
+        "upper_exclusive": 0.25,
+        "count": 348
+      },
+      {
+        "lower": 0.25,
+        "upper_exclusive": 0.4,
+        "count": 374
+      },
+      {
+        "lower": 0.4,
+        "upper_exclusive": 0.5,
+        "count": 307
+      }
+    ]
+  },
+  "limitations": [
+    "Different checkpoints/sample sets: do not combine old scale and native21 results.",
+    "IoU below 0.1 does not prove an instance error; boundary and annotation ambiguity remain possible.",
+    "Cached ROI vectors omit the full patch grid, so new spatial readout cannot be verified from this cache.",
+    "Official validation has been used in development; no independent test claim."
+  ]
+}
