@@ -1,0 +1,102 @@
+[
+  {
+    "image": "COCO_train2014_000000388961.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000388961.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000524925.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000524925.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000191068.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000191068.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000423890.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000423890.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000036755.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000036755.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000308536.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000308536.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000516481.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000516481.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000508504.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000508504.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000322090.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000322090.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000086217.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000086217.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000417006.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000417006.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000193829.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000193829.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000453602.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000453602.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000317659.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000317659.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000471900.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000471900.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000248733.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000248733.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000563617.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000563617.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000236036.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000236036.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000123892.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000123892.jpg"
+  },
+  {
+    "image": "COCO_train2014_000000035995.jpg",
+    "ok": true,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2014/COCO_train2014_000000035995.jpg"
+  }
+]

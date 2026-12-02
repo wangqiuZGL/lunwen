@@ -1,0 +1,102 @@
+[
+  [
+    "COCO_train2014_000000388961.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000524925.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000191068.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000423890.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000036755.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000308536.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000516481.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000508504.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000322090.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000086217.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000417006.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000193829.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000453602.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000317659.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000471900.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000248733.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000563617.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000236036.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000123892.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ],
+  [
+    "COCO_train2014_000000035995.jpg",
+    false,
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'images.cocodataset.org'. (_ssl.c:101"
+  ]
+]

@@ -1,0 +1,45 @@
+{
+  "samples": 10758,
+  "fixed_threshold": 0.2,
+  "switches": 83,
+  "corrected": 38,
+  "regressed": 10,
+  "wrong_after_policy": 2467,
+  "missed_recoverable": 303,
+  "no_correct_cached_candidate": 2068,
+  "recoverable_outside_eligible_unresolved": 86,
+  "switched_wrong_with_original_available": 10,
+  "unresolved_oracle_remaining_pp": 2.8165087699890137,
+  "geometry_strata": {
+    "corrected": {
+      "n": 38,
+      "flip_iou_below_point1": 0,
+      "base_iou_below_point1": 32,
+      "expression_words_mean": 4.3684210777282715,
+      "utility_mean": 0.3519174395376387
+    },
+    "regressed": {
+      "n": 10,
+      "flip_iou_below_point1": 8,
+      "base_iou_below_point1": 0,
+      "expression_words_mean": 3.700000047683716,
+      "utility_mean": 0.3845816368631108
+    },
+    "missed_recoverable": {
+      "n": 303,
+      "flip_iou_below_point1": 0,
+      "base_iou_below_point1": 218,
+      "expression_words_mean": 4.40924072265625,
+      "utility_mean": -0.1968690971224584
+    }
+  },
+  "provenance": {
+    "refine-logs\\proposal28\\utility29\\locked_policies.json": "0953b10aa6664d41c6ed7ac6085be5c3b8d82b322a50853fc5032fd346d3235d"
+  },
+  "limits": [
+    "Observed GT-relative geometry is not semantic error classification.",
+    "Oracle remaining gain assumes GT selection; it does not show any learnable visual signal.",
+    "Val previously explored; fixed policy audited, no refit or threshold search.",
+    "Direction-skipped flip boxes have already been overwritten; no raw alternate assessment."
+  ]
+}
