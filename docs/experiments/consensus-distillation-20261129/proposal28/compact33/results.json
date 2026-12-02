@@ -1,0 +1,101 @@
+{
+  "protocol": "New exploratory feature-family test after unsuccessful neural pilot; fixed threshold0.2 for all, no calibration threshold search. No renewed formal risk guarantee claimed.",
+  "results": {
+    "calibration": {
+      "ridge17": {
+        "samples": 3023,
+        "switches": 17,
+        "acc50": 77.40654754638672,
+        "acc75": 61.13132858276367,
+        "box_miou": 67.64006805419922,
+        "delta_acc50_pp": 0.16539859771728516,
+        "corrected": 7,
+        "regressed": 2
+      },
+      "geometry_rff81": {
+        "samples": 3023,
+        "switches": 33,
+        "acc50": 77.63810729980469,
+        "acc75": 61.32980728149414,
+        "box_miou": 67.80388641357422,
+        "delta_acc50_pp": 0.3969566524028778,
+        "corrected": 17,
+        "regressed": 5
+      },
+      "visual81": {
+        "samples": 3023,
+        "switches": 56,
+        "acc50": 77.50579071044922,
+        "acc75": 61.362884521484375,
+        "box_miou": 67.73289489746094,
+        "delta_acc50_pp": 0.2646377682685852,
+        "corrected": 24,
+        "regressed": 16
+      }
+    },
+    "diagnostic": {
+      "ridge17": {
+        "samples": 2015,
+        "switches": 20,
+        "acc50": 77.66749572753906,
+        "acc75": 61.93548583984375,
+        "box_miou": 67.60810089111328,
+        "delta_acc50_pp": 0.297766774892807,
+        "corrected": 11,
+        "regressed": 5
+      },
+      "geometry_rff81": {
+        "samples": 2015,
+        "switches": 41,
+        "acc50": 77.76675415039062,
+        "acc75": 61.985111236572266,
+        "box_miou": 67.65492248535156,
+        "delta_acc50_pp": 0.3970223367214203,
+        "corrected": 18,
+        "regressed": 10
+      },
+      "visual81": {
+        "samples": 2015,
+        "switches": 42,
+        "acc50": 77.81637573242188,
+        "acc75": 61.985111236572266,
+        "box_miou": 67.74879455566406,
+        "delta_acc50_pp": 0.44665011763572693,
+        "corrected": 20,
+        "regressed": 11
+      }
+    },
+    "full_val": {
+      "ridge17": {
+        "samples": 10758,
+        "switches": 83,
+        "acc50": 77.06822967529297,
+        "acc75": 60.48522186279297,
+        "box_miou": 67.01301574707031,
+        "delta_acc50_pp": 0.26027143001556396,
+        "corrected": 38,
+        "regressed": 10
+      },
+      "geometry_rff81": {
+        "samples": 10758,
+        "switches": 168,
+        "acc50": 76.90090942382812,
+        "acc75": 60.475929260253906,
+        "box_miou": 66.88764953613281,
+        "delta_acc50_pp": 0.09295407682657242,
+        "corrected": 57,
+        "regressed": 47
+      },
+      "visual81": {
+        "samples": 10758,
+        "switches": 204,
+        "acc50": 77.07752227783203,
+        "acc75": 60.60606384277344,
+        "box_miou": 67.03057861328125,
+        "delta_acc50_pp": 0.2695668339729309,
+        "corrected": 75,
+        "regressed": 46
+      }
+    }
+  }
+}

@@ -1,0 +1,801 @@
+{
+  "ridge": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 62,
+        "net": 19,
+        "harm": 10,
+        "risk_upper": 0.20922417450392058
+      },
+      {
+        "threshold": 0.05,
+        "switches": 46,
+        "net": 16,
+        "harm": 6,
+        "risk_upper": 0.15955790134419265
+      },
+      {
+        "threshold": 0.1,
+        "switches": 35,
+        "net": 13,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      },
+      {
+        "threshold": 0.2,
+        "switches": 17,
+        "net": 5,
+        "harm": 2,
+        "risk_upper": 0.10239603438076879
+      },
+      {
+        "threshold": -0.050820931792259216,
+        "switches": 81,
+        "net": 21,
+        "harm": 15,
+        "risk_upper": 0.26623089187501475
+      },
+      {
+        "threshold": 0.03639746829867363,
+        "switches": 52,
+        "net": 17,
+        "harm": 7,
+        "risk_upper": 0.17244786130300122
+      },
+      {
+        "threshold": 0.16581232845783234,
+        "switches": 22,
+        "net": 7,
+        "harm": 2,
+        "risk_upper": 0.10239603438076879
+      },
+      {
+        "threshold": 0.2519378364086151,
+        "switches": 12,
+        "net": 2,
+        "harm": 2,
+        "risk_upper": 0.10239603438076879
+      }
+    ]
+  },
+  "geometry_42": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 101,
+        "net": 7,
+        "harm": 31,
+        "risk_upper": 0.4292400962473172
+      },
+      {
+        "threshold": 0.05,
+        "switches": 91,
+        "net": 9,
+        "harm": 27,
+        "risk_upper": 0.39047110922104544
+      },
+      {
+        "threshold": 0.1,
+        "switches": 81,
+        "net": 8,
+        "harm": 24,
+        "risk_upper": 0.36064036089142965
+      },
+      {
+        "threshold": 0.2,
+        "switches": 62,
+        "net": 10,
+        "harm": 16,
+        "risk_upper": 0.27716458673563216
+      },
+      {
+        "threshold": 0.20053747296333313,
+        "switches": 62,
+        "net": 10,
+        "harm": 16,
+        "risk_upper": 0.27716458673563216
+      },
+      {
+        "threshold": 0.5763196349143982,
+        "switches": 28,
+        "net": 10,
+        "harm": 6,
+        "risk_upper": 0.15955790134419265
+      },
+      {
+        "threshold": 0.7632274627685547,
+        "switches": 13,
+        "net": 4,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      },
+      {
+        "threshold": 0.8202337026596069,
+        "switches": 7,
+        "net": 3,
+        "harm": 1,
+        "risk_upper": 0.08539626756720363
+      }
+    ]
+  },
+  "geometry_43": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 96,
+        "net": 20,
+        "harm": 24,
+        "risk_upper": 0.36064036089142965
+      },
+      {
+        "threshold": 0.05,
+        "switches": 84,
+        "net": 20,
+        "harm": 21,
+        "risk_upper": 0.33007343378866427
+      },
+      {
+        "threshold": 0.1,
+        "switches": 77,
+        "net": 17,
+        "harm": 19,
+        "risk_upper": 0.30923232133151457
+      },
+      {
+        "threshold": 0.2,
+        "switches": 65,
+        "net": 12,
+        "harm": 17,
+        "risk_upper": 0.2879704640036478
+      },
+      {
+        "threshold": 0.1023528128862381,
+        "switches": 77,
+        "net": 17,
+        "harm": 19,
+        "risk_upper": 0.30923232133151457
+      },
+      {
+        "threshold": 0.599163830280304,
+        "switches": 30,
+        "net": 7,
+        "harm": 7,
+        "risk_upper": 0.17244786130300122
+      },
+      {
+        "threshold": 0.786105215549469,
+        "switches": 18,
+        "net": 5,
+        "harm": 4,
+        "risk_upper": 0.13240919486992528
+      },
+      {
+        "threshold": 0.852332592010498,
+        "switches": 12,
+        "net": 3,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      }
+    ]
+  },
+  "geometry_44": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 96,
+        "net": 10,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.05,
+        "switches": 91,
+        "net": 8,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.1,
+        "switches": 83,
+        "net": 10,
+        "harm": 23,
+        "risk_upper": 0.35053801994802863
+      },
+      {
+        "threshold": 0.2,
+        "switches": 73,
+        "net": 10,
+        "harm": 19,
+        "risk_upper": 0.30923232133151457
+      },
+      {
+        "threshold": 0.17835669219493866,
+        "switches": 76,
+        "net": 9,
+        "harm": 21,
+        "risk_upper": 0.33007343378866427
+      },
+      {
+        "threshold": 0.5518094897270203,
+        "switches": 32,
+        "net": 9,
+        "harm": 6,
+        "risk_upper": 0.15955790134419265
+      },
+      {
+        "threshold": 0.739371657371521,
+        "switches": 16,
+        "net": 5,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      },
+      {
+        "threshold": 0.8321090340614319,
+        "switches": 9,
+        "net": 3,
+        "harm": 1,
+        "risk_upper": 0.08539626756720363
+      }
+    ]
+  },
+  "unary_42": {
+    "selected": {
+      "threshold": 0.6880931258201599,
+      "switches": 11,
+      "net": 6,
+      "harm": 1,
+      "risk_upper": 0.08539626756720363
+    },
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 107,
+        "net": 17,
+        "harm": 24,
+        "risk_upper": 0.36064036089142965
+      },
+      {
+        "threshold": 0.05,
+        "switches": 95,
+        "net": 14,
+        "harm": 22,
+        "risk_upper": 0.34035041882398176
+      },
+      {
+        "threshold": 0.1,
+        "switches": 86,
+        "net": 13,
+        "harm": 21,
+        "risk_upper": 0.33007343378866427
+      },
+      {
+        "threshold": 0.2,
+        "switches": 63,
+        "net": 14,
+        "harm": 14,
+        "risk_upper": 0.2551593364532019
+      },
+      {
+        "threshold": 0.1049303337931633,
+        "switches": 85,
+        "net": 12,
+        "harm": 21,
+        "risk_upper": 0.33007343378866427
+      },
+      {
+        "threshold": 0.2707166373729706,
+        "switches": 48,
+        "net": 16,
+        "harm": 8,
+        "risk_upper": 0.18498913672505066
+      },
+      {
+        "threshold": 0.5022916793823242,
+        "switches": 24,
+        "net": 11,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      },
+      {
+        "threshold": 0.6880931258201599,
+        "switches": 11,
+        "net": 6,
+        "harm": 1,
+        "risk_upper": 0.08539626756720363
+      }
+    ]
+  },
+  "unary_43": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 86,
+        "net": 13,
+        "harm": 23,
+        "risk_upper": 0.35053801994802863
+      },
+      {
+        "threshold": 0.05,
+        "switches": 71,
+        "net": 13,
+        "harm": 18,
+        "risk_upper": 0.2986571939345114
+      },
+      {
+        "threshold": 0.1,
+        "switches": 57,
+        "net": 14,
+        "harm": 13,
+        "risk_upper": 0.24393818204460208
+      },
+      {
+        "threshold": 0.2,
+        "switches": 44,
+        "net": 10,
+        "harm": 12,
+        "risk_upper": 0.23255356619305323
+      },
+      {
+        "threshold": 0.018418429419398308,
+        "switches": 78,
+        "net": 13,
+        "harm": 20,
+        "risk_upper": 0.3197024578790391
+      },
+      {
+        "threshold": 0.14138348400592804,
+        "switches": 54,
+        "net": 14,
+        "harm": 13,
+        "risk_upper": 0.24393818204460208
+      },
+      {
+        "threshold": 0.36699917912483215,
+        "switches": 22,
+        "net": 10,
+        "harm": 4,
+        "risk_upper": 0.13240919486992528
+      },
+      {
+        "threshold": 0.5914085507392883,
+        "switches": 8,
+        "net": 4,
+        "harm": 1,
+        "risk_upper": 0.08539626756720363
+      }
+    ]
+  },
+  "unary_44": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 128,
+        "net": 8,
+        "harm": 38,
+        "risk_upper": 0.49468692314974577
+      },
+      {
+        "threshold": 0.05,
+        "switches": 119,
+        "net": 9,
+        "harm": 35,
+        "risk_upper": 0.4669867867320926
+      },
+      {
+        "threshold": 0.1,
+        "switches": 106,
+        "net": 9,
+        "harm": 31,
+        "risk_upper": 0.4292400962473172
+      },
+      {
+        "threshold": 0.2,
+        "switches": 88,
+        "net": 10,
+        "harm": 24,
+        "risk_upper": 0.36064036089142965
+      },
+      {
+        "threshold": 0.1899360865354538,
+        "switches": 89,
+        "net": 11,
+        "harm": 24,
+        "risk_upper": 0.36064036089142965
+      },
+      {
+        "threshold": 0.4239412248134613,
+        "switches": 46,
+        "net": 9,
+        "harm": 12,
+        "risk_upper": 0.23255356619305323
+      },
+      {
+        "threshold": 0.7139920592308044,
+        "switches": 17,
+        "net": 10,
+        "harm": 2,
+        "risk_upper": 0.10239603438076879
+      },
+      {
+        "threshold": 0.8262156844139099,
+        "switches": 7,
+        "net": 6,
+        "harm": 0,
+        "risk_upper": 0.06537669151160126
+      }
+    ]
+  },
+  "pair_42": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 86,
+        "net": 6,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.05,
+        "switches": 81,
+        "net": 4,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.1,
+        "switches": 77,
+        "net": 6,
+        "harm": 23,
+        "risk_upper": 0.35053801994802863
+      },
+      {
+        "threshold": 0.2,
+        "switches": 65,
+        "net": 9,
+        "harm": 17,
+        "risk_upper": 0.2879704640036478
+      },
+      {
+        "threshold": 0.023982493206858635,
+        "switches": 83,
+        "net": 5,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.3292253315448761,
+        "switches": 48,
+        "net": 10,
+        "harm": 10,
+        "risk_upper": 0.20922417450392058
+      },
+      {
+        "threshold": 0.638279139995575,
+        "switches": 25,
+        "net": 8,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      },
+      {
+        "threshold": 0.8033323884010315,
+        "switches": 17,
+        "net": 5,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      }
+    ]
+  },
+  "pair_43": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 144,
+        "net": 11,
+        "harm": 42,
+        "risk_upper": 0.5308662093896821
+      },
+      {
+        "threshold": 0.05,
+        "switches": 138,
+        "net": 12,
+        "harm": 41,
+        "risk_upper": 0.5218994369619405
+      },
+      {
+        "threshold": 0.1,
+        "switches": 129,
+        "net": 11,
+        "harm": 39,
+        "risk_upper": 0.5038106339582802
+      },
+      {
+        "threshold": 0.2,
+        "switches": 121,
+        "net": 17,
+        "harm": 33,
+        "risk_upper": 0.44823421394093127
+      },
+      {
+        "threshold": 0.367221474647522,
+        "switches": 98,
+        "net": 15,
+        "harm": 27,
+        "risk_upper": 0.39047110922104544
+      },
+      {
+        "threshold": 0.7514269351959229,
+        "switches": 50,
+        "net": 10,
+        "harm": 11,
+        "risk_upper": 0.22098892204474102
+      },
+      {
+        "threshold": 0.9083035588264465,
+        "switches": 25,
+        "net": 9,
+        "harm": 4,
+        "risk_upper": 0.13240919486992528
+      },
+      {
+        "threshold": 0.971393883228302,
+        "switches": 17,
+        "net": 5,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      }
+    ]
+  },
+  "pair_44": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 74,
+        "net": 10,
+        "harm": 19,
+        "risk_upper": 0.30923232133151457
+      },
+      {
+        "threshold": 0.05,
+        "switches": 68,
+        "net": 12,
+        "harm": 16,
+        "risk_upper": 0.27716458673563216
+      },
+      {
+        "threshold": 0.1,
+        "switches": 65,
+        "net": 12,
+        "harm": 15,
+        "risk_upper": 0.26623089187501475
+      },
+      {
+        "threshold": 0.2,
+        "switches": 56,
+        "net": 11,
+        "harm": 13,
+        "risk_upper": 0.24393818204460208
+      },
+      {
+        "threshold": -0.04213254898786545,
+        "switches": 79,
+        "net": 8,
+        "harm": 22,
+        "risk_upper": 0.34035041882398176
+      },
+      {
+        "threshold": 0.2552112936973572,
+        "switches": 52,
+        "net": 9,
+        "harm": 12,
+        "risk_upper": 0.23255356619305323
+      },
+      {
+        "threshold": 0.5987875461578369,
+        "switches": 31,
+        "net": 9,
+        "harm": 6,
+        "risk_upper": 0.15955790134419265
+      },
+      {
+        "threshold": 0.7843675017356873,
+        "switches": 18,
+        "net": 4,
+        "harm": 4,
+        "risk_upper": 0.13240919486992528
+      }
+    ]
+  },
+  "geometry_ensemble": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 89,
+        "net": 15,
+        "harm": 24,
+        "risk_upper": 0.36064036089142965
+      },
+      {
+        "threshold": 0.05,
+        "switches": 79,
+        "net": 11,
+        "harm": 22,
+        "risk_upper": 0.34035041882398176
+      },
+      {
+        "threshold": 0.1,
+        "switches": 73,
+        "net": 13,
+        "harm": 19,
+        "risk_upper": 0.30923232133151457
+      },
+      {
+        "threshold": 0.2,
+        "switches": 65,
+        "net": 10,
+        "harm": 17,
+        "risk_upper": 0.2879704640036478
+      },
+      {
+        "threshold": 0.1691310852766037,
+        "switches": 69,
+        "net": 12,
+        "harm": 18,
+        "risk_upper": 0.2986571939345114
+      },
+      {
+        "threshold": 0.5680261850357056,
+        "switches": 26,
+        "net": 10,
+        "harm": 5,
+        "risk_upper": 0.14624661186611873
+      },
+      {
+        "threshold": 0.7565983533859253,
+        "switches": 14,
+        "net": 4,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      },
+      {
+        "threshold": 0.8278231024742126,
+        "switches": 8,
+        "net": 1,
+        "harm": 2,
+        "risk_upper": 0.10239603438076879
+      }
+    ]
+  },
+  "unary_ensemble": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 107,
+        "net": 16,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.05,
+        "switches": 99,
+        "net": 12,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.1,
+        "switches": 82,
+        "net": 7,
+        "harm": 24,
+        "risk_upper": 0.36064036089142965
+      },
+      {
+        "threshold": 0.2,
+        "switches": 57,
+        "net": 14,
+        "harm": 13,
+        "risk_upper": 0.24393818204460208
+      },
+      {
+        "threshold": 0.11669459193944931,
+        "switches": 79,
+        "net": 8,
+        "harm": 23,
+        "risk_upper": 0.35053801994802863
+      },
+      {
+        "threshold": 0.26379770040512085,
+        "switches": 49,
+        "net": 14,
+        "harm": 11,
+        "risk_upper": 0.22098892204474102
+      },
+      {
+        "threshold": 0.5014601945877075,
+        "switches": 23,
+        "net": 9,
+        "harm": 4,
+        "risk_upper": 0.13240919486992528
+      },
+      {
+        "threshold": 0.6873195171356201,
+        "switches": 7,
+        "net": 5,
+        "harm": 0,
+        "risk_upper": 0.06537669151160126
+      }
+    ]
+  },
+  "pair_ensemble": {
+    "selected": null,
+    "choices": [
+      {
+        "threshold": 0.0,
+        "switches": 99,
+        "net": 11,
+        "harm": 28,
+        "risk_upper": 0.40026605209095656
+      },
+      {
+        "threshold": 0.05,
+        "switches": 90,
+        "net": 10,
+        "harm": 26,
+        "risk_upper": 0.3806037223326852
+      },
+      {
+        "threshold": 0.1,
+        "switches": 80,
+        "net": 10,
+        "harm": 22,
+        "risk_upper": 0.34035041882398176
+      },
+      {
+        "threshold": 0.2,
+        "switches": 69,
+        "net": 8,
+        "harm": 19,
+        "risk_upper": 0.30923232133151457
+      },
+      {
+        "threshold": 0.10198619216680527,
+        "switches": 80,
+        "net": 10,
+        "harm": 22,
+        "risk_upper": 0.34035041882398176
+      },
+      {
+        "threshold": 0.4375159740447998,
+        "switches": 43,
+        "net": 12,
+        "harm": 8,
+        "risk_upper": 0.18498913672505066
+      },
+      {
+        "threshold": 0.7019787430763245,
+        "switches": 26,
+        "net": 8,
+        "harm": 4,
+        "risk_upper": 0.13240919486992528
+      },
+      {
+        "threshold": 0.8387733101844788,
+        "switches": 19,
+        "net": 6,
+        "harm": 3,
+        "risk_upper": 0.11788400900215013
+      }
+    ]
+  }
+}

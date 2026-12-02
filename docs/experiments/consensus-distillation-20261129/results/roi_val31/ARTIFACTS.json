@@ -1,0 +1,14 @@
+{
+  "predictions.pt": {
+    "bytes": 3073290,
+    "sha256": "11bc8f4a154ddfe03afd9dfa83c2566dfa2bd9a1ada822b98ced41a9992c11de"
+  },
+  "visual_cache.pt": {
+    "bytes": 69417788,
+    "sha256": "8a83309c944210ca0b07eb7c19f75221ca447634ec42169d38f6a4fb93620b09"
+  },
+  "manifest.json": {
+    "bytes": 1083654,
+    "sha256": "04cfcf1a76ad0636add55b442b04c60e7a7238789517daa47772dbeff47913a8"
+  }
+}

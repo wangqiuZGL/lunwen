@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "samples": 10075,
+  "cached_conflicts": 1158,
+  "canonical_unresolved": 943,
+  "prediction_errors": {
+    "original": 0.0,
+    "flip": 0.0
+  },
+  "all_eligible_features_present": true
+}

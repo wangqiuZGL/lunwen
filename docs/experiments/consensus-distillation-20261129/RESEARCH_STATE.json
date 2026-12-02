@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01",
-  "activity": "Teacher-free patch-target alignment GPU probe launched after actual label geometry audit",
+  "updated": "2026-12-02",
+  "activity": "ROI31 cached and backed up; CPU32-34 pilots reviewed, visual head branch sealed; no active GPU task",
   "inference": {
     "status": "fixed_checkpoint_full_val_and_test_gain_verified",
     "source": "INFERENCE_SUMMARY.json"
@@ -161,5 +161,12 @@
     "accepted_only_mean_acc50": 77.5390625,
     "strict_quality_mean_acc50": 77.4658203125,
     "scope": "dev2048 two seeds; no full validation"
+  },
+  "roi32": {
+    "status": "complete_branch_sealed",
+    "source": "proposal28/roi32/REPORT.md",
+    "innovation_confirmed": false,
+    "review_verdict": "RETHINK",
+    "gpu_needed_now": false
   }
 }
