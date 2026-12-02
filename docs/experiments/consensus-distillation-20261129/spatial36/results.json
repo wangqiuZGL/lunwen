@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "samples": 512,
+  "native_correct": 416,
+  "results": {
+    "peaks": {
+      "oracle_correct": 423,
+      "newly_recoverable": 7,
+      "oracle_acc50": 82.6171875,
+      "rescue_indices": [
+        13,
+        108,
+        152,
+        186,
+        249,
+        261,
+        381
+      ]
+    },
+    "fixed_windows": {
+      "oracle_correct": 421,
+      "newly_recoverable": 5,
+      "oracle_acc50": 82.2265625,
+      "rescue_indices": [
+        232,
+        261,
+        293,
+        312,
+        435
+      ]
+    }
+  },
+  "max_native_replay_error": 0.0,
+  "max_archive_error": 0.0,
+  "seconds": 17.43062787503004,
+  "gate": false,
+  "scope": "GT oracle coverage only, not deployable selection accuracy; frozen backbone, one forward, no training; existing train development images"
+}

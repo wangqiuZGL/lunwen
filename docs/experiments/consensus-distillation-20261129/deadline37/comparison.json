@@ -1,0 +1,78 @@
+{
+  "samples": 10758,
+  "rows": {
+    "original_single": {
+      "acc50": 75.27421569824219,
+      "acc75": 56.62762451171875,
+      "box_miou": 64.96394348144531,
+      "correct": 8098
+    },
+    "continued_single": {
+      "acc50": 76.08291625976562,
+      "acc75": 59.685813903808594,
+      "box_miou": 66.25291442871094,
+      "correct": 8185
+    },
+    "continued_fixed_two_view": {
+      "acc50": 76.8079605102539,
+      "acc75": 60.32719421386719,
+      "box_miou": 66.84410858154297,
+      "correct": 8263
+    },
+    "continued_ridge_two_view": {
+      "acc50": 77.06822967529297,
+      "acc75": 60.48522186279297,
+      "box_miou": 67.01301574707031,
+      "correct": 8291
+    }
+  },
+  "comparisons": {
+    "continued_single_vs_original_single": {
+      "corrected": 473,
+      "regressed": 386,
+      "acc50": {
+        "delta_pp": 0.8087005615234375,
+        "ci95_pp": [
+          0.19499820023684378,
+          1.41180710419523
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "continued_ridge_two_view_vs_continued_single": {
+      "corrected": 157,
+      "regressed": 51,
+      "acc50": {
+        "delta_pp": 0.9853132963180542,
+        "ci95_pp": [
+          0.6893949633419664,
+          1.2980361234875955
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    },
+    "continued_ridge_two_view_vs_continued_fixed_two_view": {
+      "corrected": 38,
+      "regressed": 10,
+      "acc50": {
+        "delta_pp": 0.26027143001556396,
+        "ci95_pp": [
+          0.13025648901034165,
+          0.39410402450480914
+        ],
+        "clusters": 1500,
+        "draws": 5000
+      }
+    }
+  },
+  "head_retraining_exactly_reproduced": true,
+  "limitations": [
+    "One trained backbone seed, not multi-seed robustness.",
+    "Complete val has development history.",
+    "2-view versus 1-view gains include extra inference compute.",
+    "Ridge gains include extra official-train head supervision.",
+    "No new independent test evaluation in this run."
+  ]
+}
