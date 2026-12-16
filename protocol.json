@@ -1,0 +1,55 @@
+{
+  "dataset": "unc",
+  "domain": 1212001,
+  "edge_epochs": 10,
+  "scope_id": "RefCOCO-S-Edge86/v1",
+  "arm": "S",
+  "images": 16994,
+  "queries": 120624,
+  "warm_epochs": 10,
+  "full_epochs": 20,
+  "global_batch": {
+    "warm": 512,
+    "full": 192
+  },
+  "micro": {
+    "warm": 64,
+    "full": 16
+  },
+  "tail": "no padding/no drop; actual sample weighted",
+  "precision": "BF16 forward FP32 losses, no scaler",
+  "crop": "target preserving shared with previous S, differs from original",
+  "selection": "full validation Acc50 each epoch, earliest wins ties; tests unused",
+  "spec_sha256": "6928300f3030808f2c822df1f643eac1b1d25ace308296f07ac9231fcfdd97c5",
+  "source_sha256": {
+    "prepare86.py": "f46fdfc18ad83293f0d4f6759f2e081f0886b4a7cd16efb36ac78eabc915e293",
+    "auxiliary_interface78.py": "6a9293ec755259cbe2dea6a8ff676e519731f5ca7d190cbb3f97097197fc26c9",
+    "build86.py": "0cb6324b8edd5a77ef5d83f4799a95195705df82ed660bef0233f03070c687c8",
+    "consensus82.py": "540bcfa5228096b9a73d617dd22c96fdcba2e0905a7d72ce3dfe61309611a781",
+    "edge84.py": "e2095212dc60bc2567d26f0c0c331cde4fd9647380e7c7919f8bfd0ca49c56b7",
+    "evaluate_auxiliary78.py": "6a5f3abe98eefca3745a23796d3b51025f033b6f696526c3c76b8772b5944cfa",
+    "extract86.py": "980ef3455ae140287bcbc0722d4a27d001216e33188d70c5f1d7cbbd05982425",
+    "fast86.py": "41709dd74cff1e6702f3314df3841cbd5cbe8600ab374e1b27d93f780e942aba",
+    "fit86.py": "5f8bb90f38653fa356ddba4928831df128e0ae6e39181ba59b6577177fc038de",
+    "readout82.py": "6aa5d4525f21d5cbbad8d3b4201f4a485ce3d3792977acdec978f6c38b4ee6cc",
+    "report85.py": "d54ab07cd0af17504865c40f892cf1e481645e63b340295b04890d78895a3cc5",
+    "runtime86.py": "9e01bfaa3098894d30310a71ce262aff61c9244d7fff756a769d41042b4af48d",
+    "runtime_state78.py": "c8b6adb402561591a7fe463bb9d7d4a41fd565014b2a78ffe3fabdd9bb1ae6cd",
+    "single82.py": "8163ecfda295a5d57c0dc2496afbea2669950c15d6cc08aa84c5db1d6cfb5aa5",
+    "target_preserving_crop78.py": "61e436aed35010f3229df09fe9248f3265bdee2d6e952101c99b95117a8f3e66",
+    "train84.py": "7c670ede2983af83d5fdc33df54db11738f8d6fa40294d0fe35401f91e6bf9e6",
+    "train86.py": "5ca43f2b5b58a9436021cb552a165700fd5d2b5e65d553a7ffe0eefa0ab3c88d",
+    "train_auxiliary78.py": "79cdbcd1905505153a7c2a0ef7ce5fe4c9759cec6d5710dd13b3c85fafec86fe",
+    "train86_m16.py": "ef73a6ac87058ab71ba09baf7adac075ad333b4cf55caf806d4b809b10ebb497"
+  },
+  "initial_backbone_sha": "b50f91649166cf70c2d4436e700b71199fe6c3474aec191726bc126cb19bd2e5",
+  "environment": {
+    "torch": "2.0.0+cu118",
+    "cuda": "11.8",
+    "cudnn": 8700,
+    "device": "NVIDIA GeForce RTX 3090",
+    "cudnn_tf32": true,
+    "matmul_tf32": false,
+    "cudnn_benchmark": false
+  }
+}

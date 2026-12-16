@@ -1,0 +1,15 @@
+*.pt
+*.pth
+*.tar*
+*.zip
+*.csv
+*.log
+__pycache__/
+training/
+results/
+data/
+ref_data_shuffled/
+selected_*
+spec.json
+config.json
+*manifest.json
