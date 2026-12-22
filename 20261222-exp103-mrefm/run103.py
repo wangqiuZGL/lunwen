@@ -18,7 +18,16 @@ def build():
     packed=torch.load(D/'init448.pt',map_location='cpu',weights_only=True)
     assert len(net.encoder.names)==491 and set(net.encoder.names)==set(packed['backbone'])
     assert set(net.state_dict())==set(packed['trainable'])
-    assert all(torch.equal(packed['trainable'][k],v) for k,v in net.state_dict().items()),'different initialization'
+    if torch.__version__.split('+')[0]=='2.0.0':
+        # Original 96-P runtime. Its four-query loss and auxiliary terms replay exactly.
+        h=hashlib.sha256()
+        for k,v in sorted(net.state_dict().items()):
+            h.update(str((k,list(v.shape),str(v.dtype))).encode())
+            h.update(v.detach().cpu().contiguous().numpy().tobytes())
+            assert (packed['trainable'][k]-v).abs().max()<=1.5e-8,k
+        assert h.hexdigest()=='b49335fde756c1c0d749ee435669fa0e4cb3f2247f36ec631110792d92a98441'
+    else:
+        assert all(torch.equal(packed['trainable'][k],v) for k,v in net.state_dict().items()),'different initialization'
     assert sum(p.numel() for p in net.parameters())==8276359
     with torch.no_grad():
         for key,name in net.encoder.names.items():

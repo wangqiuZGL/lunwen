@@ -18,7 +18,7 @@ if [[ "$stage" == 2 ]]; then
     sleep 15
   done
 fi
-echo "2201e14dd657106d8266929a875f216bf019db5f769ae393c942720aa4bba224  pins.json" | sha256sum --check -
+echo "b8d5ea425ddf999a08edc13871fcb38f30cf8301fce4b35b712c551b446c5e8b  pins.json" | sha256sum --check -
 test -f init448.pt && test -f base/beit3_base_indomain_patch16_224.pth
 test "$(find images -name '*.jpg'|wc -l)" = 7446
 test "$(nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits)" -lt 500
