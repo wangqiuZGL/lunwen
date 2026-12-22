@@ -1,0 +1,127 @@
+{
+  "code": {
+    "train_auxiliary78.py": "79cdbcd1905505153a7c2a0ef7ce5fe4c9759cec6d5710dd13b3c85fafec86fe",
+    "auxiliary_interface78.py": "6a9293ec755259cbe2dea6a8ff676e519731f5ca7d190cbb3f97097197fc26c9",
+    "runtime_state78.py": "c8b6adb402561591a7fe463bb9d7d4a41fd565014b2a78ffe3fabdd9bb1ae6cd",
+    "target_preserving_crop78.py": "61e436aed35010f3229df09fe9248f3265bdee2d6e952101c99b95117a8f3e66",
+    "stage_runtime78.py": "f7caf9ab61ffd1b337bdc8c2b2ddff0b9429029224fad4df497f239d8d919524"
+  },
+  "runtime_python_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "engine.py": "f8e57fc7ab5b76bbdbe9b4c93c8bb83d02cd1d04691b538eb343b1a3491207b3",
+    "engine\u53e5\u6cd5.py": "e6fad4abce56077c41790adc0d2aab95018be622cf5cd00438ae2f2835bab264",
+    "eval.py": "858a2b6b6243575b9413d28e67d23e37575ea5ac3b47554ccb0646ce6400f0d7",
+    "eval\u539f\u59cb.py": "ed7c80f4371edc1da370f881fd53a3140d7813887bca8b7bbee98ac9396471bc",
+    "pretrain_oneref_with_mrefm.py": "3830f7852d22a2e096b101e0d70cb3b1723ab85c61ef3236c91a5f8bb3f19643",
+    "pretrain_oneref_with_mrefm_multi_node.py": "102753600bb69f6ecc7eccd37af0e82311f340c6b9e76939e8f97f8191336c9a",
+    "train_oneref.py": "13bba6f2a0163dadf052be6d21c379bdbfe9004d51afdca5eca032b503c4bcae",
+    "train_oneref_multi_node.py": "722a72221c5617c7523ade3331557f1187ccc961b98f8af14c3b2dc752a55e0b",
+    "datasets/__init__.py": "81f074e86b12046834de040b843195d40e0f6c1fe30cbe9d8a38e8be6929ed75",
+    "datasets/data_loader.py": "1233a61f01943e01c0d41ecba5b53fb5a167f2743ea64c2c392f8ae95115da96",
+    "datasets/data_loader_with_mim.py": "9483ea0c8e2f7d5de9c4a7a8630e16fd2c2724ba099f4d66554126a0e27a022c",
+    "datasets/masking_generator.py": "33173003ed08722b55828b04003c01828f0f839bd8ec29a3057385d8a65ff083",
+    "datasets/transforms.py": "acc631bca36f215bad1058807d122ea88b70c6818ce1911848ad3352d791b83b",
+    "models/BEiT3.py": "97a3599a018518e987fc9243dec028bec2c0a3a439167fa2f30dd42de0461903",
+    "models/BEiT3\u539f\u59cb.py": "a39bdb98154e3eb26a1e2e61546d9c4ed3ae2f07d0cb70a7f705078490d70bac",
+    "models/Encoder.py": "c3fa52ccf9d126cfc188d3ecbe70108c2b398c839ce66ef745fbeff9cbcb12c4",
+    "models/Encoder\u539f\u59cb.py": "237bf5daf59efc8b4259f342f7231fd9d20af2af0a9c11dc6fa5673a2de04d50",
+    "models/OneRef_model.py": "d625317cccd5b053586a342b524949c81d75c500edaafc8e7fb10cf66170b287",
+    "models/OneRef_model\u539f\u59cb.py": "8965df9249faeb248397003ddcc142428828d055e32e7be77864ae2deb2609b1",
+    "models/mlm_decoder.py": "2fe5ee201a9364e1d467992cf7663803ed694394f36d8214b66652f810ebfceb",
+    "models/modeling_utils.py": "ce61b00590a8a16d5d74592509ed918f9396613dbc293a9aa1b65d86956717ed",
+    "models/modeling_vqkd.py": "a87f9a0316e5c607db77905a430bb5068b1b0bfdc1c6c9557c431061e8a68c78",
+    "models/syntax_guided_attention.py": "414371a62f260df1c18213a02675db97814e0f56c06f664b36671522326e1edf",
+    "models/tokenizer_demo.py": "98d07e743f7da460a4fd87a6abd3d2c61d72bb4436c7cdc4694bec04f31fd216",
+    "models/utils.py": "206b9c22e2e1e30a1ad4e6f3d6eae3ddd4cab0b95d9ed7381bfd232d83049e6d",
+    "models/vqkd/modeling_finetune.py": "f10241a3c9b28aff243b30e94a15e0d5f37b0235b88470369505d2eaf2bffac8",
+    "models/vqkd/norm_ema_quantizer.py": "c8a3c74c040c5570bf79218418d5382c21cf9f90175842d16dda5f72b0456f9a",
+    "models/vqkd/vqkd_teacher/__init__.py": "4bcd4895c363f57a7ec8743dc590ed29a99220dbb3b915de615ee851a827c589",
+    "models/vqkd/vqkd_teacher/dino.py": "05c5f303a0029debb2fa5000cec9d41fa6c3002d0945edd49557c7ab74dfc30f",
+    "models/vqkd/vqkd_teacher/clip/__init__.py": "302312cb7d1ce23b79b51d7e1cd6a5179bbce3e3637d68b8ec95edc4f3e03793",
+    "models/vqkd/vqkd_teacher/clip/clip.py": "5b1f00e6e2a027b53d75613309b3a5324ae4d814627a71eaf072e8d7a878bd80",
+    "models/vqkd/vqkd_teacher/clip/model.py": "695e000382b4c56a182ea471abdba094266233d98dc45931ed15afebd4b3efb6",
+    "models/vqkd/vqkd_teacher/clip/simple_tokenizer.py": "acf0cda10cad73193af7a0d7184364cca3139b7de464f163fd4953bf2648c608",
+    "scripts/audit_competition_coverage.py": "11d6de9c2a7eecb2d0741ab5e79282497a03317998a0b476fe5f23548d8a1c6f",
+    "scripts/audit_pairs.py": "350a2ff95815a7ee097144aee22470c6689c29c3153b16f6438af4f306058d6b",
+    "scripts/collect_results.py": "006341518c7f3368d71c3a26bd038a769cc1cd2994ad0f9525fe7ac25455d5bd",
+    "scripts/prepare_rec_subset.py": "1155cd1e8bd3fa09ae12c0d5c8b2c0d0f90b035fa965c938e09b8ab57d9f17bb",
+    "scripts/probe_query_competition.py": "c0de0e187ae3c6f1a0821ee887438e48ec6e3474bcd248454e4efe08b3f15d38",
+    "scripts/smoke_fused.py": "8cb4311448625ad57d7a5d12963d338e67f018c5d7dac3b9984eff940ce3e5fb",
+    "scripts/smoke_query_competition.py": "160ca1a9b74d4deb88d4c0ee421ac74a28440de99b74b38363b38bbb6b25d456",
+    "scripts/snapshot_source.py": "6d6fa874e294696e3967c539eeec4fb33b04a18ef0bcd2091dfb374ae1c5eba7",
+    "utils/box_utils.py": "4ce9130eb6423fee5c64a66fcf3ede97f4721692656620ad9f477b1c921cec41",
+    "utils/eval_utils.py": "c506cda08a869bdb242122b43e144dff77e32dd4c139a43dccc80b29db72e714",
+    "utils/grid_utils.py": "00944b47a0b0ad17e58b97988355b09737b3ea99337d284b93e6afc71d9f96ca",
+    "utils/loss_utils.py": "1ffc0528d560c659dfdc8a2db22f074c53a1e09807026d64fcf689466ac39705",
+    "utils/misc.py": "6caa8938c7ddeba76d73ee8eb54548878d2723a0ec088d4eb0a2dd39265af618",
+    "utils/oss_backup.py": "71420797b58d505c2d2037374a0be347a30e82b35076b866cc2fd5c7adccc667",
+    "utils/pair_data.py": "1e7af5413b8df25cce914443fbf10146afbaf8a7d1fa02b3ab128ecdb07c476e",
+    "utils/pair_supervision.py": "27e3fcf7fa28d8fd3d8cff4e9062374301732eed5ae48f8e196bc7ab963bf181",
+    "utils/prediction_records.py": "f195f1a121c08506f7c958ebaeb4df35dc61bd2519960bbc300c2faa53274ab7",
+    "utils/training_runtime.py": "06902bc3359a93a4ee90d704a27ab20f51adb3955572fc4bf47b72b89acc8267",
+    "utils/transforms.py": "d09bf8a0a78ca42d092b843a0106a451f04d60f29f5076b3408e230f2a44c16e",
+    "utils/word_utils.py": "b51602952021d4a4fbf66b54738d0fe64af555002ead05b840b42d9f7d6dae59",
+    "utils/utils_for_mixup_split_file/merge_split_file.py": "aa4914709a5adf02ead29bf880b53b793c4ea214e88668307ff53cc5941dbf2e",
+    "utils/utils_for_mixup_split_file/merge_split_file_for_mixup.py": "f6ebe57fa03645e80349ec011493d0106cde340b44e9960c01a81f788ed2a250",
+    "utils/utils_for_mixup_split_file/post_process.py": "00ac70723eca359cfaaf26ba8befb96d6cf9609c7354125bc529e5dc08055d61",
+    "utils/utils_for_mixup_split_file/trans_box_format_for_referit_and_flickr.py": "522764b0b16c6d52cb7799c2e49a720f42351ba4c3cdd65dbee164dc3671209a"
+  },
+  "files": {
+    "config": {
+      "sha256": "aeb339b0ec6ee4fd86c28a36130cd94b94c897568700e398069ba60310655493",
+      "bytes": 3220
+    },
+    "train_manifest": {
+      "sha256": "b2e4035877335b4ae68fb0feef62811a420d815042d6f2d73f675581a0b74a8e",
+      "bytes": 2444406
+    },
+    "spm": {
+      "sha256": "6f5e2fefcf793761a76a6bfb8ad35489f9c203b25557673284b6d032f41043f4",
+      "bytes": 1356293
+    },
+    "clip_bpe": {
+      "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a",
+      "bytes": 1356917
+    },
+    "train_annotations": {
+      "sha256": "8d0bbb091cb587bc43e81d50f5b230804997de0726a9e1e1d73455e44cf484ac",
+      "bytes": 39889909
+    },
+    "val_annotations": {
+      "sha256": "621e76dc1edac57908277297238e2b315e69ea9274d1983fb8c24390c4cf04c4",
+      "bytes": 3604849
+    },
+    "testA_annotations": {
+      "sha256": "3da03ed4c6530f321108ceeb0ef6da232ee8ded83245e81b4d233d49fc1e34f1",
+      "bytes": 2057077
+    },
+    "testB_annotations": {
+      "sha256": "711c7a8c89775be442337fa3a06b5253ff857eca07d8737aa2258ba6bac1fe2d",
+      "bytes": 1437237
+    },
+    "train_image_reference": {
+      "sha256": "f88ed4b701f140c700fe480f1811bad3b374b7237f0b658e9743f196656886ce",
+      "bytes": 356897
+    },
+    "proposal": {
+      "sha256": "77abac79f9aa5d22bf5aee14360d3c0fb34ae64e6cd81e930c8b4baa52fdaf6a",
+      "bytes": 15000
+    },
+    "init": {
+      "sha256": "6bd34b5c94c5eb8f887756db0ac6c65e0a8ecc8d55fb08e3099e8f55838c1818",
+      "bytes": 554361985
+    },
+    "train_image_manifest": {
+      "sha256": "f88ed4b701f140c700fe480f1811bad3b374b7237f0b658e9743f196656886ce",
+      "bytes": 356897
+    },
+    "eval_image_manifest": {
+      "sha256": "12a8fe3349b723ea98d11f32cc709b64aef459f38a7b67b3dd3b8992f3a5d2b4",
+      "bytes": 315002
+    },
+    "canonical_pins": {
+      "sha256": "cebd7a32e6165a601fd0b16b32a524b32ea6ab4efd0221a574ab7aab8d1404ba",
+      "bytes": 2395
+    }
+  }
+}
