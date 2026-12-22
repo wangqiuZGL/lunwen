@@ -14,9 +14,11 @@ def inspect(logits,mask,wh):
     diff=(a-a.flip(0)).view(4,784)
     u=diff.clamp_min(0)
     v=(-diff).clamp_min(0)
-    assert min(u.sum(1).min(),v.sum(1).min())>.05
-    margin=((u/u.sum(1,True)-v/v.sum(1,True))*z).sum(1)
-    old=F.softplus(1-margin).mean()
+    # Match 95-C: keep the group in the denominator of coverage, but an
+    # undersized exclusive mask supplies no original pair-ranking gradient.
+    clean=((u.sum(1)>.05)&(v.sum(1)>.05)).all()
+    margin=((u/u.sum(1,True).clamp_min(1.e-6)-v/v.sum(1,True).clamp_min(1.e-6))*z).sum(1)
+    old=F.softplus(1-margin).mean()*clean
     new=rival_mass(z,mask,wh,4)
     g,h=(torch.autograd.grad(l,z)[0] for l in [old,new])
     w=wh.float()
@@ -29,7 +31,8 @@ def inspect(logits,mask,wh):
     active=(g.norm(dim=1)>1.e-8)&(h.norm(dim=1)>1.e-8)
     cosine=F.cosine_similarity(g,h,dim=1,eps=1.e-12)
     assert torch.isfinite(cosine).all() and torch.isfinite(mass).all()
-    return int(((margin>=1)&(mass<0)).sum()),cosine[active].tolist(),int((mass<0).sum())
+    ok=((u*keep).sum(1)>.05)&((v*keep).sum(1)>.05)
+    return int((ok&(margin>=1)&(mass<0)).sum()),cosine[active].tolist(),int((ok&(mass<0)).sum())
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--assets',type=Path,required=True)
