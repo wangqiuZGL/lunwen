@@ -24,7 +24,9 @@ def rival_mass(logits, masks, wh, count):
     neg=(-diff).clamp_min(0)
     ok=(pos.sum(1)>.05)&(neg.sum(1)>.05)
     def logmass(t):
-        return torch.logsumexp(z+(t.clamp_min(1.e-30).log()).masked_fill(t<=0,-1.e4),1)
+        values=(z+t.clamp_min(1.e-30).log()).masked_fill(t<=0,-torch.inf)
+        # Avoid an all -inf row and nonfinite gradients when a region is empty.
+        return torch.logsumexp(torch.where(ok[:,None],values,0.),1)
     # Softmax denominator and shared bias cancel exactly in the log ratio.
     per=F.softplus(logmass(neg)-logmass(pos))
     return (per*ok).sum()/ok.sum().clamp_min(1)

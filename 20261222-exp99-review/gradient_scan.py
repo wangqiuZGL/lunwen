@@ -71,5 +71,6 @@ def main():
     import statistics
     result=dict(smoke=args.smoke,images=len(grouped),phrases=len(grouped)*4,hidden=hidden,mass_lost=lost,active=len(cos),median_cos=statistics.median(cos) if cos else None,updates=0)
     print(result)
-    (D/('grad_smoke.json' if args.smoke else 'grad_scan.json')).write_text(json.dumps(result,indent=2)+'\n')
+    # Only stream99 produces cache metadata required by audit_scan.
+    (D/('grad_smoke.json' if args.smoke else 'grad_standalone.json')).write_text(json.dumps(result,indent=2)+'\n')
 if __name__=='__main__':main()

@@ -16,7 +16,7 @@ from data95 import Corpus, Samples, VAL, PIN, load_image
 from helpers import sha,require
 import train as loop
 from smoke import batch
-from compare96 import compare
+from hard_pairs import HardSamples,hard_batch,hard_objective
 
 read=lambda p:json.loads(Path(p).read_bytes())
 digest=lambda x:hashlib.sha256(json.dumps(x).encode()).hexdigest()
@@ -25,6 +25,8 @@ def objective(branch,out,b,arm):
         return pooled_loss(out,b,arm)
     if branch=='mass':
         return loss99(out,b,arm)
+    if branch=='hard':
+        return hard_objective(out,b,arm)
     require(branch=='rank','unknown variant')
     base,metrics=pooled_loss(out,b,arm)
     m=int(b['count'])
@@ -41,7 +43,7 @@ def objective(branch,out,b,arm):
 def source_lock(branch,plan):
     hashes={n:sha(APP/n) for n in plan['sources']}
     require(hashes==plan['sources'],'96-P source changed')
-    local={n:sha(D/n) for n in ('mass_loss.py','pilot99.py','protocol99.json')}
+    local={n:sha(D/n) for n in ('mass_loss.py','pilot99.py','protocol99.json','hard_pairs.py')}
     return digest([branch,hashes,local,PIN,torch.__version__])
 
 def verify_data(c,images,strict):
@@ -82,9 +84,9 @@ def prepare(args):
     return c,plan,lock
 
 def checkpoint_test(net,c,args):
-    dataset=Samples(c,args.images,spec=c.schedule('pilot',epoch=0,seed=95001))
+    dataset=loop.Samples(c,args.images,spec=c.schedule('pilot',epoch=0,seed=95001))
     b=next(iter(torch.utils.data.DataLoader(dataset,batch_size=32)))
-    x=batch(b)
+    x=loop.batch(b)
     require(x['count']==16,'unexpected pair count')
     with torch.autocast('cuda',torch.bfloat16):
         out=net(x['image'],x['text'],x['wh'])
@@ -106,6 +108,7 @@ def run(args):
     torch.backends.cuda.matmul.allow_tf32=True
     torch.manual_seed(95001)
     loop.images=args.images
+    loop.Samples,loop.batch=(HardSamples,hard_batch) if args.branch=='hard' else (Samples,batch)
     net=PooledGround(args.base).cuda()
     require(sum(p.numel() for p in net.parameters())==8276359,'model changed')
     checkpoint_test(net,c,args)
@@ -161,7 +164,7 @@ def run(args):
 def cli():
     parser=argparse.ArgumentParser()
     parser.add_argument('mode',choices=('cpu','images','probe','train'))
-    parser.add_argument('--branch',choices=('mass','rank','reference'),default='mass')
+    parser.add_argument('--branch',choices=('mass','rank','hard','reference'),default='mass')
     parser.add_argument('--until',type=int,choices=(2,6,10))
     for name,default in dict(assets=ROOT/'20261218-full90/app',indices=ROOT/'20261220-exp92',
         base=ROOT.parent/'tmp/cpu97',images=ROOT.parent/'tmp/scan99-images',output=D/'runs').items():

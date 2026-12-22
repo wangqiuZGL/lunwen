@@ -1,5 +1,14 @@
 # 实验 99 · 训练前诊断与受控小试入口
 
+## 同图多对手对照
+
+将同级的 20261222-exp99-followup 一并放入 refine-logs。新增 hard 分组只替换配对行的区域排序项，取同图可用对手中的最小分差，保持 96-P 原采样、原系数及其余损失。推理不增加输入。已完成训练图 CPU 检查，尚无此分组的 GPU 训练结果。
+
+- shared_errors.py 和 rival_selection.py 检查清洗验证集中的共同错误和对手归因。使用标注，只用于分析。
+- pair_schedule.py 复算十轮对象配对并比较轮换采样。轮换不在 hard 训练入口中启用。
+- 原预扫使用 stream99.py 和 audit_scan.py。独立运行 gradient_scan.py 时写入 grad_standalone.json。完成缓存和配对回放后依次执行 all_rivals.py、hard_rank.py、test_hard_batch.py、test_mass_stability.py。离线复核使用 Python 3.12，依赖本地历史数据与模型。仓库只保留代码和协议。
+- pilot99.py cpu --branch hard 只做数据索引、源文件、初始化和采样核验。训练前另用 images 和 probe 检查。训练结果输出到 exp99_hard/P，评估时使用 compare99.py 的 --candidate 指定该目录。显式选择 train 才会执行训练。未实测 GPU 吞吐与精度。
+
 该分支保留 CPU 预扫和候选代码。已完成 512 张训练图的离线检查，未启动新训练。源码检查不代表复现了 GPU 效果。训练及验证使用历史数据和模型，仓库不提供图像、标注、预测缓存或模型权重。
 
 ## 布局与依赖
