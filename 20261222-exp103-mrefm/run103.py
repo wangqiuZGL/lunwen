@@ -94,7 +94,8 @@ def run(mode,images):
     else:assert not any(out.iterdir()),'unexpected prior files'
     for e in range(start+1,int(mode)+1):
         torch.manual_seed(95001+e)
-        stats=loop.train_epoch(net,opt,c,name,e,32)
+        # 'P' selects the historical loss. 'M103' only names the output and locks.
+        stats=loop.train_epoch(net,opt,c,'P',e,32)
         assert stats['schedule']==plan['schedules'][e-1]
         loop.save(dict(arm=name,lock=lock,epoch=e,net=net.state_dict(),opt=opt.state_dict(),stats=stats),cp)
         record(e,stats)
