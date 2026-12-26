@@ -1,0 +1,19 @@
+{
+  "route": {"backend":"codex","transport":"native","source":"host-default"},
+  "review_identity":"Codex native /root/review107",
+  "review_independence":"same-family",
+  "acceptance_status":"provisional",
+  "verdict":"gaps",
+  "semantic_undeclared":5,
+  "run_blocker":false,
+  "findings":[
+    {"site":"train107.py:25–44; pilot106.py:136–149","class":"semantic","decision":"Deterministic validation resize and padding are used for training. Expressions rotate by epoch."},
+    {"site":"train107.py:69–88, 97–115","class":"semantic","decision":"Shared scale and bias use soft occupancy BCE and Dice. FESR is optimized jointly."},
+    {"site":"train107.py:97–115, 183–201","class":"semantic","decision":"The loss weights, hard-pair area threshold, learning rates and schedule define the joint recipe."},
+    {"site":"prepare107.py:84–98; train107.py:150–157","class":"semantic","decision":"Comparisons use the cached OneRef checkpoint and the cached 105 edge84001 variant."},
+    {"site":"train107.py:118–130","class":"semantic","decision":"The common scorer uses rounded dimensions, while native training labels use the exact long-side ratio. A check on controls changed at most one hit per split."},
+    {"site":"launch107.sh:3–11; prepare107.py:10–14, 35–43, 84–92","class":"interface","decision":"The archived launcher requires assets staged at the existing local and server layout."}
+  ],
+  "stale_rows":[{"id":"A-001","finding":"Zero initialization delays the gradients of upstream layers in the residual branches until after the first update."}],
+  "resolution":"Ledger rows A-001 and A-008–A-013 now document the findings. No change to the running model or evaluator."
+}
