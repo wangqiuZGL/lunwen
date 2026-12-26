@@ -45,8 +45,9 @@ if rival="$(python choose_fast111.py challenger)"; then
     run hard_11002 --seed 11002 "${fast[@]}" "${hard[@]}"
     run hard_11003 --seed 11003 "${fast[@]}" "${hard[@]}"
   else
-    run noalign_11001 --no-align
     run noalign_11003 --seed 11003 --no-align "${fast[@]}"
+    run base_11004 --seed 11004 "${fast[@]}"
+    run noalign_11004 --seed 11004 --no-align "${fast[@]}"
   fi
   if winner="$(python choose_fast111.py expansion)"; then
     log "EXPANSION $winner"

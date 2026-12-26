@@ -12,8 +12,9 @@ def main():
         paired = dict(hard=[11001],noalign=[11002])
     else:
         rival = json.loads((ROOT/'challenger.json').read_bytes())['winner']
-        paired = dict(base=list(SEEDS))
-        paired[rival] = list(SEEDS)
+        seeds = [11002,11003,11004] if rival=='noalign' else list(SEEDS)
+        paired = dict(base=seeds)
+        paired[rival] = seeds
     detail = {}
     for arm,seeds in paired.items():
         detail[arm] = {s:result(arm,s)-result('base',s) for s in seeds}
