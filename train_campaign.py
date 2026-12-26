@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import random
+import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -334,6 +335,7 @@ def main():
         n_ranked = 0
         batch_size = args.warm_batch if epoch<=2 else args.joint_batch
         times = []
+        after_first = None
         for step,(teacher,student) in enumerate(batches_for(order,'train',rank=use_rank,batch_size=batch_size),1):
             if args.probe_stage is not None:
                 torch.cuda.synchronize()
@@ -387,14 +389,19 @@ def main():
             if args.probe_stage is not None:
                 torch.cuda.synchronize()
                 times.append(time.monotonic()-started)
+                if after_first is None:
+                    after_first = time.monotonic()
             if step==1 or step%50==0:
                 print('TRAIN',epoch,step,round(float(loss.detach()),4),'ranked',n_ranked,flush=True)
         if args.probe_stage is not None:
-            props = torch.cuda.get_device_properties(0)
-            observed = dict(stage=epoch,batch=batch_size,total_mib=props.total_memory//(1024**2),
+            elapsed = time.monotonic()-after_first
+            memory = subprocess.check_output(['nvidia-smi','-i','0','--query-gpu=memory.used,memory.total',
+                                              '--format=csv,noheader,nounits'],text=True)
+            used,total = map(int,memory.strip().split(','))
+            observed = dict(stage=epoch,batch=batch_size,total_mib=total,device_used_mib=used,
                             peak_reserved_mib=torch.cuda.max_memory_reserved()//(1024**2),
                             peak_allocated_mib=torch.cuda.max_memory_allocated()//(1024**2),
-                            examples_per_second=batch_size*(len(times)-1)/sum(times[1:]))
+                            examples_per_second=batch_size*(len(times)-1)/elapsed)
             (out/'probe.json').write_text(json.dumps(observed,indent=2))
             print('PROBE_COMPLETE',json.dumps(observed),flush=True)
             return

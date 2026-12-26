@@ -31,24 +31,32 @@ def probe(stage):
         return json.loads(result.read_bytes())
 
     below,above,batch = 0,0,(48 if stage==1 else 32)
+    safe = []
     for _ in range(7):
         sample = run_batch(batch)
-        portion = ((sample['peak_reserved_mib']+500)/sample['total_mib']) if sample else 1.
+        portion = (max(sample['device_used_mib'],sample['peak_reserved_mib'])/
+                   sample['total_mib']) if sample else 1.
         print('MEASURED',stage,batch,round(portion*100,2),sample,flush=True)
+        if portion<=.90:
+            safe.append(dict(sample,device_fraction=portion))
         if .70<=portion<=.90:
-            return dict(sample,estimated_device_fraction=portion)
+            return dict(sample,device_fraction=portion)
         if portion>.90:
             above = batch
         else:
             below = batch
         if above:
-            candidate = ((above+below)//8)*4
+            candidate = ((above+below)//4)*2
         else:
             candidate = batch+8
         if candidate<=below or candidate==batch:
             break
         batch = candidate
-    raise RuntimeError(f'No batch met the requested 70–90% range in stage {stage}')
+    if safe:
+        fallback = max(safe,key=lambda r:r['device_fraction'])
+        print('BELOW_TARGET',stage,fallback['batch'],flush=True)
+        return fallback
+    raise RuntimeError(f'No safe measured batch in stage {stage}')
 
 
 def main():
