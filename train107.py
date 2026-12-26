@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import time
+from os import environ
 from pathlib import Path
 
 import torch
@@ -13,7 +14,13 @@ import torch.nn.functional as F
 from torch import nn
 from torchvision.ops import generalized_box_iou_loss
 
+selected_gpu = environ.get('CUDA_VISIBLE_DEVICES')
 from pilot106 import Encoder, Samples, corners, read_mask, score_iou
+# The pinned upstream eval module sets CUDA_VISIBLE_DEVICES during import.
+if selected_gpu is None:
+    environ.pop('CUDA_VISIBLE_DEVICES',None)
+else:
+    environ['CUDA_VISIBLE_DEVICES'] = selected_gpu
 from auxiliary_interface78 import AuxiliaryInterface78
 from edge84 import Edge84, sample as edge_profiles
 

@@ -11,8 +11,8 @@ import torch
 import torch.nn.functional as F
 from torchvision.ops import generalized_box_iou_loss
 
-from pilot106 import Samples, corners, score_iou
 from train107 import ROOT, SEED, VAL, FrozenOneRef, Full107, batches, loss_terms, validate
+from pilot106 import Samples, corners, score_iou
 
 TAIL = 2
 LAST_EPOCH = 12
@@ -97,8 +97,8 @@ def initialize(digest, resume=None):
     return encoder,model,optimizer
 
 
-def fit_batch(encoder,model,optimizer,batch,reference=None):
-    with torch.autocast('cuda',dtype=torch.bfloat16):
+def fit_batch(encoder,model,optimizer,batch,amp,reference=None):
+    with amp:
         features = encoder(batch)
     valid = batch['valid'].cuda()
     outputs = model(features,batch['wh'].cuda(),valid)
@@ -117,7 +117,7 @@ def fit_batch(encoder,model,optimizer,batch,reference=None):
     return float(loss.detach()),pairs,int(missed.sum())
 
 
-def probe(data,digest,batch):
+def probe(data,digest,batch,amp):
     encoder,model,optimizer = initialize(digest)
     for group,rate in zip(optimizer.param_groups,RATES):
         group['lr'] = rate
@@ -125,7 +125,7 @@ def probe(data,digest,batch):
     peers = {r['row']:r for r in data['train']}
     start = time.monotonic()
     for b in batches(train,encoder,0,peers,size=batch):
-        fit_batch(encoder,model,optimizer,b)
+        fit_batch(encoder,model,optimizer,b,amp)
     torch.cuda.synchronize()
     total = torch.cuda.get_device_properties(0).total_memory
     active = torch.cuda.max_memory_allocated()
@@ -137,7 +137,7 @@ def probe(data,digest,batch):
     (ROOT/f'probe107_{batch}.json').write_text(json.dumps(result))
 
 
-def fit(data,digest,batch):
+def fit(data,digest,batch,amp):
     path = ROOT/'tune107'
     path.mkdir(exist_ok=True)
     history_path = path/'history.json'
@@ -165,7 +165,7 @@ def fit(data,digest,batch):
             decay = .2+.8*(1+math.cos(math.pi*position/(8*len(train))))/2
             for group,rate in zip(optimizer.param_groups,RATES):
                 group['lr'] = rate*(.2+.8*warm)*decay
-            loss,pairs,misses = fit_batch(encoder,model,optimizer,b,reference)
+            loss,pairs,misses = fit_batch(encoder,model,optimizer,b,amp,reference)
             n_pairs += pairs
             n_misses += misses
             if step==2 and epoch==5:
@@ -204,14 +204,16 @@ def main():
     mode.add_argument('--batch',type=int)
     args = p.parse_args()
     torch.set_num_threads(2)
+    torch.cuda.set_device(0)
+    amp = torch.autocast('cuda',dtype=torch.bfloat16)
     torch.manual_seed(SEED)
     data,digest = load_records()
     if args.teacher:
         teacher(data,digest)
     elif args.probe:
-        probe(data,digest,args.probe)
+        probe(data,digest,args.probe,amp)
     else:
-        fit(data,digest,args.batch)
+        fit(data,digest,args.batch,amp)
 
 
 if __name__ == '__main__':

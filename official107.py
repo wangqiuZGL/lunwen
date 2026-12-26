@@ -30,6 +30,7 @@ def instance_iou(box,wh,bbox):
 @torch.no_grad()
 def main():
     torch.set_num_threads(2)
+    torch.cuda.set_device(0)
     chosen = json.loads((ROOT/'tune107/selected.json').read_bytes())
     p = Path(chosen['weights'])
     assert hashlib.sha256(p.read_bytes()).hexdigest()==chosen['sha256']
