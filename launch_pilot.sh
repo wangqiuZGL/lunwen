@@ -7,6 +7,6 @@ for step in env assets data; do
   until test -s "$step.exit"; do sleep 4; done
   test "$(cat "$step.exit")" = 0
 done
-test "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits)" -lt 500
+test "$(nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits)" -lt 500
 python -u pilot106.py --smoke
 python -u pilot106.py

@@ -2,7 +2,6 @@
 import argparse
 import gzip
 import json
-import math
 import random
 import sys
 from collections import defaultdict
@@ -80,7 +79,7 @@ class Samples(torch.utils.data.Dataset):
         y,x = torch.meshgrid(centers,centers,indexing='ij')
         self.coordinates = torch.stack((x,y),-1).reshape(-1,2)
 
-    def labels(self,row,valid,target):
+    def labels(self,row,valid):
         masks = torch.zeros(COUNT,GRID**2)
         centers = torch.full((COUNT,),-1,dtype=torch.long)
         referred = torch.zeros(COUNT,dtype=torch.bool)
@@ -128,7 +127,7 @@ class Samples(torch.utils.data.Dataset):
         result = dict(image=transformed['img'],pad=pad,target=target,text=transformed['text'],
                       row=row['row'],valid=valid,image_id=row['image_id'])
         if self.training:
-            result.update(self.labels(row,valid,target))
+            result.update(self.labels(row,valid))
         if 'reference' in row:
             result.update(reference=torch.tensor(row['reference']),reference_gt=torch.tensor(row['reference_gt']))
         return result
@@ -198,6 +197,17 @@ def propose(model,box_head,batch,training=False):
     return out
 
 
+def selector_loss(output,target):
+    """Label predicted candidates with the same IoU convention as evaluation."""
+    with torch.no_grad():
+        base_hit = score_iou(output['base_box'],target)[:,None] >= .5
+        candidate_hit = score_iou(output['local_box'],target[:,None]) >= .5
+        better = (candidate_hit & ~base_hit).float()
+        weight = torch.where(candidate_hit != base_hit,1.,.25)*output['usable']
+    values = F.binary_cross_entropy_with_logits(output['switch_logits'],better,reduction='none')
+    return (values*weight).sum()/weight.sum().clamp_min(1)
+
+
 @torch.no_grad()
 def evaluate(model,box_head,paths):
     fields = defaultdict(list)
@@ -241,7 +251,7 @@ def main():
     records = json.loads(gzip.decompress((ROOT/'records.json.gz').read_bytes()))
     expectation = json.loads((ROOT/'pilot_splits.json').read_bytes())['validation_baseline']
     out = ROOT/('smoke106' if cli.smoke else 'result106')
-    assert not out.exists()
+    out.mkdir(exist_ok=False)
     encoder = Encoder()
     names = ['train','calibration',*VALIDATION]
     batch_size = 16 if cli.smoke else 32
@@ -260,7 +270,8 @@ def main():
             result = propose(model,box_head,b,True)
             loss = readout_loss(result,b['target'],b['masks'],b['referred'],b['center_targets'],
                                 b['valid'],strict_iou_weight=0.)
-            total = sum(loss.values())
+            predicted = propose(model,box_head,b)
+            total = loss['center']+loss['mask']+loss['box']+selector_loss(predicted,b['target'])
             assert torch.isfinite(total)
             opt.zero_grad(set_to_none=True)
             total.backward()

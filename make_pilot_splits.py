@@ -23,7 +23,7 @@ def main():
     assert tuple(sha.values())==(
         'b5760bc94c56840929129a3273f84638915c79f062ad242b47a64b87cc95f9a7',
         '6cd53ca3471033f7ebc0ba603674124217d621b35dd7e8878a9987ddff83ba19',
-        '1ca0c792d50b8ef12c054de197f4c8a9c5eca7774370a33951849e70266ab',
+        '1ca0c792d50b8ef12c054de197f4c8a9c5eca7774370a33951849e55170266ab',
         'cbb1cd4161978d1363438a9aeaf06cca36ce876eaad936492c36b00e83d4f854',
     )
     db,index,rgb,allowed = (json.loads(p.read_bytes()) for p in files)
