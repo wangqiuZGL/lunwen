@@ -7,6 +7,7 @@ import json
 import os
 import random
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -33,9 +34,9 @@ def file_hash(path):
     return digest.hexdigest()
 
 
-def paired_batches(rows,teacher_data,student_cls,transform):
+def paired_batches(rows,teacher_data,student_cls,transform,batch_size):
     student_data = torch.utils.data.DataLoader(
-        student_cls(rows,transform,False),batch_size=BATCH,num_workers=6,shuffle=False)
+        student_cls(rows,transform,False),batch_size=batch_size,num_workers=6,shuffle=False)
     assert len(teacher_data)==len(student_data)
     for teacher,student in zip(teacher_data,student_data):
         yield teacher,student
@@ -58,6 +59,9 @@ def main():
     parser.add_argument('--rank-weight',type=float,default=0.0)
     parser.add_argument('--quick-from',type=Path)
     parser.add_argument('--epoch-records',type=int)
+    parser.add_argument('--warm-batch',type=int,default=BATCH)
+    parser.add_argument('--joint-batch',type=int,default=BATCH)
+    parser.add_argument('--probe-stage',type=int,choices=(1,3))
     args = parser.parse_args()
     source = args.oneref.resolve()
     official = args.instance.resolve()
@@ -123,7 +127,7 @@ def main():
                 data['wrong_mask'] = torch.from_numpy(mask)
             return data
 
-    def loaders(rows,name):
+    def loaders(rows,name,batch_size=BATCH):
         clean_rows = [dict(r,expressions=[r['expressions'][r['q']]]) for r in rows]
         folder = out/name
         folder.mkdir(exist_ok=True)
@@ -136,6 +140,7 @@ def main():
         context.word_emb_cfg = None
         dataset = build_dataset(context)
         assert len(dataset)==len(rows)
+        cfg.data.samples_per_gpu = batch_size
         return dataset,build_dataloader(cfg,dataset)
 
     os.chdir(official)
@@ -153,6 +158,11 @@ def main():
         remaining = [r for r in training if r['row'] not in rank_pairs]
         random.Random(args.seed).shuffle(remaining)
         training = hard+remaining[:qty-len(hard)]
+    if args.probe_stage is not None:
+        cap = (args.warm_batch if args.probe_stage==1 else args.joint_batch)*6
+        training = list(training)
+        random.Random(args.seed).shuffle(training)
+        training = training[:cap]
     boot,_ = loaders(training[:BATCH],'bootstrap')
     assert file_hash(weights)==WEIGHT_SHA
     model = build_model(cfg.model,word_emb=boot.word_emb,num_token=boot.num_token)
@@ -193,14 +203,14 @@ def main():
         vv = tokens[:,1:577].transpose(1,2).reshape(-1,768,24,24)
         return vv,tokens[:,577:]
 
-    def batches_for(rows,name,rank=False):
-        _,batch = loaders(rows,name)
+    def batches_for(rows,name,rank=False,batch_size=BATCH):
+        _,batch = loaders(rows,name,batch_size)
         rows_type = StudentRows
         if rank:
             class RankRows(StudentRows):
                 use_rank = True
             rows_type = RankRows
-        return paired_batches(rows,batch,rows_type,original.transforms)
+        return paired_batches(rows,batch,rows_type,original.transforms,batch_size)
 
     with torch.no_grad():
         sample = next(batches_for(training[:BATCH],'parity'))
@@ -304,7 +314,8 @@ def main():
         bridge.load_state_dict(warm['bridge'])
         student_head.load_state_dict(warm['head'])
         tail.load_state_dict(warm['tail'])
-    schedule = (3,) if args.quick_from else range(1,(3 if args.smoke else EPOCHS)+1)
+    schedule = ((args.probe_stage,) if args.probe_stage is not None else
+                (3,) if args.quick_from else range(1,(3 if args.smoke else EPOCHS)+1))
     history = []
     coverage = 0
     for epoch in schedule:
@@ -321,7 +332,12 @@ def main():
         random.Random(args.seed+epoch).shuffle(order)
         use_rank = args.rank_weight>0 and epoch>2
         n_ranked = 0
-        for step,(teacher,student) in enumerate(batches_for(order,'train',rank=use_rank),1):
+        batch_size = args.warm_batch if epoch<=2 else args.joint_batch
+        times = []
+        for step,(teacher,student) in enumerate(batches_for(order,'train',rank=use_rank,batch_size=batch_size),1):
+            if args.probe_stage is not None:
+                torch.cuda.synchronize()
+                started = time.monotonic()
             data,img,ids,pad = inputs_for(teacher,student)
             v,w = student_features(student,ids,pad)
             wh = student['wh'].cuda()
@@ -368,8 +384,20 @@ def main():
                         assert any(p.grad is not None and p.grad.abs().max()>0 for p in part.parameters())
                     print('JOINT_GRADIENT_OK',flush=True)
             opt.step()
+            if args.probe_stage is not None:
+                torch.cuda.synchronize()
+                times.append(time.monotonic()-started)
             if step==1 or step%50==0:
                 print('TRAIN',epoch,step,round(float(loss.detach()),4),'ranked',n_ranked,flush=True)
+        if args.probe_stage is not None:
+            props = torch.cuda.get_device_properties(0)
+            observed = dict(stage=epoch,batch=batch_size,total_mib=props.total_memory//(1024**2),
+                            peak_reserved_mib=torch.cuda.max_memory_reserved()//(1024**2),
+                            peak_allocated_mib=torch.cuda.max_memory_allocated()//(1024**2),
+                            examples_per_second=batch_size*(len(times)-1)/sum(times[1:]))
+            (out/'probe.json').write_text(json.dumps(observed,indent=2))
+            print('PROBE_COMPLETE',json.dumps(observed),flush=True)
+            return
         bridge.eval()
         results = {k:eval_rows(pack[k][:32] if args.smoke else pack[k],k,epoch) for k in VAL}
         state = dict(bridge=bridge.state_dict(),head=student_head.state_dict(),tail=tail.state_dict(),
@@ -378,7 +406,7 @@ def main():
         torch.save(state,save_to.with_suffix('.part'))
         save_to.with_suffix('.part').replace(save_to)
         history.append(dict(epoch=epoch,results=results))
-        history[-1].update(ranked=n_ranked,updates=step,samples=len(order))
+        history[-1].update(ranked=n_ranked,updates=step,samples=len(order),batch_size=batch_size)
         coverage += n_ranked
         (out/'history.json').write_text(json.dumps(history,indent=2))
         print('VALIDATION',epoch,json.dumps(results),flush=True)
@@ -391,7 +419,8 @@ def main():
     chosen = best['epoch']
     checkpoint = out/f'epoch{chosen}.pt'
     manifest = dict(epoch=chosen,checksum=file_hash(checkpoint),source_train=lock['records_sha256'],
-                    seed=args.seed,rank_weight=args.rank_weight,no_align=args.no_align,epoch_records=args.epoch_records)
+                    seed=args.seed,rank_weight=args.rank_weight,no_align=args.no_align,epoch_records=args.epoch_records,
+                    warm_batch=args.warm_batch,joint_batch=args.joint_batch)
     (out/'selected.json').write_text(json.dumps(manifest,indent=2))
     print('MODEL_FROZEN',json.dumps(manifest),flush=True)
     saved = torch.load(checkpoint,map_location='cpu',weights_only=True)
