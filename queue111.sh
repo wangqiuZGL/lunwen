@@ -2,7 +2,7 @@
 set -uo pipefail
 cd /hy-tmp/exp111
 exec 9>queue.lock
-flock -n 9 || exit 2
+flock -w 90 9 || exit 2
 export PATH=/usr/local/miniconda3/bin:$PATH
 export CUDA_VISIBLE_DEVICES=0 TZ=Asia/Shanghai OMP_NUM_THREADS=2 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 WANDB_MODE=disabled
 export PYTHONPATH=/hy-tmp/exp108/iv_lmdb:/hy-tmp/exp108/iv_compat:/hy-tmp/exp108/iv_extra:/hy-tmp/exp108/iv_deps:/hy-tmp/exp108/iv_det:/hy-tmp/exp108/iv_d2:/hy-tmp/exp107/deps
@@ -31,7 +31,7 @@ run() {
   fi
   until test "$(nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits)" -lt 500; do sleep 6; done
   log "START $id"
-  python -u train_campaign.py "${base[@]}" "/hy-tmp/exp111/runs/$id" "$@" > "logs/$id.log" 2>&1
+  python -u train_campaign.py "${base[@]}" "/hy-tmp/exp111/runs/$id" "$@" 9>&- > "logs/$id.log" 2>&1
   rc=$?
   printf '%s\n' "$rc" > "logs/$id.exit.part"
   mv "logs/$id.exit.part" "logs/$id.exit"
