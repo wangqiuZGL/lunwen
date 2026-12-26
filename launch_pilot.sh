@@ -8,5 +8,6 @@ for step in env assets data; do
   test "$(cat "$step.exit")" = 0
 done
 test "$(nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits)" -lt 500
+python -u prepare_native_eval.py
 python -u pilot106.py --smoke
 python -u pilot106.py
