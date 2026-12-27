@@ -38,8 +38,22 @@ def decode_box_and_mask(head,image_features,text_features,padding,query_residual
     query,point,attention,_ = head.query_generation(words,padding,projected)
     if query_residual is not None:
         query = query + query_residual
-    states,initial,references,*_ = head.decoder_transformer(
-        levels,list(masks),list(positions),query,head.query_pos_embedding(point),point)
+    decoder = head.decoder_transformer
+    batch = image_features.size(0)
+    # The CUDA kernel requires its internal batch tile to divide the physical batch.
+    # This also covers a final partial batch without changing the model's predictions.
+    adjusted = []
+    for layer in decoder.modules():
+        step = getattr(layer, 'im2col_step', None)
+        if step is not None and batch % min(batch, step):
+            adjusted.append((layer, step))
+            layer.im2col_step = next(size for size in range(step - 1, 0, -1) if batch % size == 0)
+    try:
+        states,initial,references,*_ = decoder(
+            levels,list(masks),list(positions),query,head.query_pos_embedding(point),point)
+    finally:
+        for layer, step in adjusted:
+            layer.im2col_step = step
     last = states.shape[0]-1
     anchor = initial if last==0 else references[last-1]
     anchor = anchor.clamp(0,1)
